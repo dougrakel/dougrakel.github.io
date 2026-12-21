@@ -10,6 +10,8 @@
   <meta property="og:description" content="Turns daily behavior tallies into weekly reports for administrators and IEP teams. Sample data.">
   <meta property="og:image" content="https://dougrakel.github.io/assets/img/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:url" content="https://dougrakel.github.io/tools/behavior-tracker/">
+  <link rel="canonical" href="https://dougrakel.github.io/tools/behavior-tracker/">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,8 +20,9 @@
   <link rel="stylesheet" href="tracker.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to Main Content</a>
   <header class="site-header no-print">
-    <nav class="nav container">
+    <nav class="nav container" aria-label="Site">
       <a class="brand" href="../../"><img src="../../assets/img/logo-dr.svg" alt="" width="34" height="34">Doug Rakel</a>
       <div class="nav-links">
         <a href="../../#lessons">Lessons</a>
@@ -29,7 +32,7 @@
       </div>
     </nav>
   </header>
-  <main>
+  <main id="main">
     <section class="lesson-hero container">
       <a class="back-link no-print" href="../../#projects">← Back to Projects</a>
       <div class="badges"><span class="badge">Data Reporting</span><span class="badge">Special Education</span><span class="badge">Excel</span></div>
@@ -49,7 +52,7 @@
         <label>Student<select id="f-student"></select></label>
         <label>From<select id="f-from"></select></label>
         <label>To<select id="f-to"></select></label>
-        <span class="showing" id="showing"></span>
+        <span class="showing" id="showing" aria-live="polite"></span>
         <button class="btn btn-small no-print" id="print-btn" type="button">Print Report</button>
       </div>
     </div>
@@ -63,7 +66,7 @@
     <section class="container tsec">
       <h2>Weekly Trend</h2>
       <div class="panel"><div class="legend" id="trend-legend"></div><div class="chart" id="trend"></div></div>
-      <details class="table-toggle"><summary>Show Weekly Table</summary><div class="tbl-wrap" id="weekly-table"></div></details>
+      <details class="table-toggle"><summary>Show Weekly Table</summary><div class="tbl-wrap" id="weekly-table" tabindex="0" role="region" aria-label="Weekly table"></div></details>
     </section>
 
     <section class="container tsec">
@@ -77,8 +80,10 @@
         <div class="panel"><h3>Challenging Behaviors by Class Period</h3><div class="chart" id="by-period"></div></div>
         <div class="panel"><h3>Challenging Behaviors by Day of Week</h3><div class="chart" id="by-day"></div></div>
       </div>
-      <div class="panel"><h3>Class Period × Week</h3><div class="heat-wrap" id="heatmap"></div><div class="heat-key" id="heat-key"></div></div>
-      <details class="table-toggle"><summary>Show Class Period Table</summary><div class="tbl-wrap" id="period-table"></div></details>
+      <div class="panel"><h3>Class Period × Week</h3><div class="heat-wrap" id="heatmap" tabindex="0" role="region" aria-label="Class period by week heatmap"></div><div class="heat-key" id="heat-key"></div></div>
+      <details class="table-toggle"><summary>Show Class Period Table</summary><div class="tbl-wrap" id="period-table" tabindex="0" role="region" aria-label="Class period table"></div></details>
+      <details class="table-toggle"><summary>Show Day of Week Table</summary><div class="tbl-wrap" id="day-table" tabindex="0" role="region" aria-label="Day of week table"></div></details>
+      <details class="table-toggle"><summary>Show Class Period by Week Table</summary><div class="tbl-wrap" id="heat-table" tabindex="0" role="region" aria-label="Class period by week table"></div></details>
     </section>
 
     <section class="container tsec">
@@ -86,7 +91,7 @@
       <div class="controls inline no-print"><label>Week<select id="f-week"></select></label></div>
       <div class="two-col">
         <div class="panel"><h3>Totals by Behavior</h3><div class="chart" id="week-behavior"></div></div>
-        <div class="panel"><h3>Counts by Day</h3><div class="tbl-wrap" id="week-days"></div></div>
+        <div class="panel"><h3>Counts by Day</h3><div class="tbl-wrap" id="week-days" tabindex="0" role="region" aria-label="Counts by day"></div></div>
       </div>
     </section>
 
@@ -99,21 +104,22 @@
       <h2>Data Entry</h2>
       <form class="panel entry-form" id="entry-form">
         <label>Week of<select name="w" required></select></label>
-        <label>Day<select name="d"><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option>Week total</option></select></label>
+        <label>Day<select name="d"><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option value="Week total">Week Total</option></select></label>
         <label>Student<input name="s" maxlength="4" required placeholder="MV"></label>
         <label>Period<input name="p" type="number" min="1" max="8" required value="1"></label>
-        <label>FD<input name="c0" type="number" min="0" value="0"></label>
-        <label>RW<input name="c1" type="number" min="0" value="0"></label>
-        <label>OL<input name="c2" type="number" min="0" value="0"></label>
-        <label>PA<input name="c3" type="number" min="0" value="0"></label>
-        <label>LC<input name="c4" type="number" min="0" value="0"></label>
-        <label>OD<input name="c5" type="number" min="0" value="0"></label>
+        <label>FD<input name="c0" type="number" min="0" value="0" aria-label="Followed Directions (FD)"></label>
+        <label>RW<input name="c1" type="number" min="0" value="0" aria-label="Refused Work (RW)"></label>
+        <label>OL<input name="c2" type="number" min="0" value="0" aria-label="Offensive / Violent Language (OL)"></label>
+        <label>PA<input name="c3" type="number" min="0" value="0" aria-label="Physical Aggression (PA)"></label>
+        <label>LC<input name="c4" type="number" min="0" value="0" aria-label="Left Classroom (LC)"></label>
+        <label>OD<input name="c5" type="number" min="0" value="0" aria-label="Otherwise Disruptive (OD)"></label>
         <label class="check"><input name="a" type="checkbox"> Absent</label>
         <label class="wide">Notes<input name="n" placeholder="What happened before / what helped"></label>
         <button class="btn btn-small" type="submit">Add Entry</button>
         <p class="form-note">Entries you add update every chart on this page and stay in this browser tab only.</p>
+        <p class="form-note" id="entry-status" role="status"></p>
       </form>
-      <details class="table-toggle"><summary>Show All Entries</summary><div class="tbl-wrap tall" id="raw-table"></div></details>
+      <details class="table-toggle"><summary>Show All Entries</summary><div class="tbl-wrap tall" id="raw-table" tabindex="0" role="region" aria-label="All entries"></div></details>
     </section>
 
     <section class="container tsec">
@@ -121,8 +127,9 @@
       <div class="defs" id="defs"></div>
     </section>
   </main>
-  <footer class="site-footer"><div class="container">© <span id="year"></span> Doug Rakel</div></footer>
-  <div class="tip" id="tip" role="tooltip"></div>
+  <noscript><p class="noscript-note">This dashboard needs JavaScript to show the charts.</p></noscript>
+  <footer class="site-footer"><div class="container">© <span id="year">2026</span> Doug Rakel</div></footer>
+  <div class="tip" id="tip" aria-hidden="true"></div>
   <script src="data.js"></script>
   <script src="tracker.js"></script>
 </body>

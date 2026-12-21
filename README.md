@@ -46,16 +46,17 @@ Then open http://localhost:8000.
 
 ## Scripts
 
-The scripts need Python 3.11 or later. `build_lessons.py` also needs `pdftoppm` (from Poppler).
+The scripts need Python 3.11 or later. `build_lessons.py` also needs `pdftoppm` (from Poppler), and `build_iep_pdfs.py` needs LibreOffice and the Carlito font.
 
 ```bash
 pip install -r scripts/requirements.txt
 ```
 
-| Script | What it does |
+| Script | What It Does |
 |---|---|
 | `scripts/build_lessons.py` | Builds the four lesson pages, previews, and file lists from the unpacked lesson folders |
 | `scripts/build_iep_slides.py` | Builds the IEP Meeting Presentation page from the PowerPoint file |
+| `scripts/build_iep_pdfs.py` | Builds the Present Levels and Behavior Intervention Plan PDFs from the text files in `scripts/iep/` |
 | `scripts/make_rental_data.py` | Generates the made-up listings for the rental map |
 
 Edits made directly to a generated page are lost when its script runs again.

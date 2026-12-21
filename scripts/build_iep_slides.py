@@ -13,8 +13,11 @@ from pptx import Presentation
 
 
 def english(text):
-    # Each bilingual text box holds the English line first, then the Spanish line.
-    return text.split("\n")[0].split("  ·  ")[0].strip()
+    # Bilingual text boxes alternate English and Spanish lines, or put both on one line.
+    lines = [line.strip() for line in text.split("\n") if line.strip()]
+    if len(lines) == 1:
+        return lines[0].split("  ·  ")[0].strip()
+    return "; ".join(lines[0::2])
 
 
 def slide_info(slide):
@@ -66,6 +69,8 @@ PAGE = """<!DOCTYPE html>
   <meta property="og:description" content="A bilingual English and Spanish annual IEP meeting presentation for a fictional 7th grade student.">
   <meta property="og:image" content="https://dougrakel.github.io/assets/img/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:url" content="https://dougrakel.github.io/lessons/iep-meeting-slides/">
+  <link rel="canonical" href="https://dougrakel.github.io/lessons/iep-meeting-slides/">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,8 +78,9 @@ PAGE = """<!DOCTYPE html>
   <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to Main Content</a>
   <header class="site-header">
-    <nav class="nav container">
+    <nav class="nav container" aria-label="Site">
       <a class="brand" href="../../"><img src="../../assets/img/logo-dr.svg" alt="" width="34" height="34">Doug Rakel</a>
       <div class="nav-links">
         <a href="../../#lessons">Lessons</a>
@@ -84,7 +90,7 @@ PAGE = """<!DOCTYPE html>
       </div>
     </nav>
   </header>
-  <main>
+  <main id="main">
     <section class="lesson-hero container">
       <a class="back-link" href="../../#lessons">← Back to Lessons</a>
       <div class="badges"><span class="badge">IEP Meeting</span><span class="badge">English &amp; Spanish</span><span class="badge">Special Education</span></div>
@@ -120,7 +126,8 @@ PAGE = """<!DOCTYPE html>
       </ol>
     </section>
   </main>
-  <footer class="site-footer"><div class="container">© <span id="year"></span> Doug Rakel</div></footer>
+  <noscript><p class="noscript-note">The slide viewer needs JavaScript. The PowerPoint file above has every slide.</p></noscript>
+  <footer class="site-footer"><div class="container">© <span id="year">2026</span> Doug Rakel</div></footer>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
     const S = {{DATA}};
@@ -135,7 +142,10 @@ PAGE = """<!DOCTYPE html>
       img.alt = S[i].a;
       title.textContent = S[i].t;
       num.textContent = "Slide " + (i + 1) + " of " + S.length;
+      const had = document.activeElement;
       prev.disabled = i === 0; next.disabled = i === S.length - 1;
+      if (had === prev && prev.disabled) next.focus();
+      if (had === next && next.disabled) prev.focus();
       thumbs.forEach((t, k) => { t.classList.toggle("active", k === i); t.setAttribute("aria-current", k === i ? "true" : "false"); });
       const strip = thumbs[i].closest(".thumbs"), li = thumbs[i].parentElement;
       if (li.offsetLeft < strip.scrollLeft || li.offsetLeft + li.offsetWidth > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = li.offsetLeft - 8;
@@ -147,11 +157,13 @@ PAGE = """<!DOCTYPE html>
     document.getElementById("hit-next").onclick = () => show(i + 1);
     thumbs.forEach((t) => (t.onclick = () => show(+t.dataset.i)));
     document.addEventListener("keydown", (e) => {
-      if (e.target.closest("input, textarea, select")) return;
-      if (e.key === "ArrowRight" || e.key === "PageDown") { show(i + 1); e.preventDefault(); }
-      if (e.key === "ArrowLeft" || e.key === "PageUp") { show(i - 1); e.preventDefault(); }
-      if (e.key === "Home") show(0);
-      if (e.key === "End") show(S.length - 1);
+      if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest("input, textarea, select")) return;
+      if (e.key === "ArrowRight") { show(i + 1); e.preventDefault(); }
+      if (e.key === "ArrowLeft") { show(i - 1); e.preventDefault(); }
+    });
+    window.addEventListener("hashchange", () => {
+      const h = location.hash.match(/^#slide-(\\d+)$/);
+      if (h) show(+h[1] - 1, false);
     });
     let x0 = null;
     img.parentElement.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });

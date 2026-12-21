@@ -11,6 +11,7 @@
   <meta property="og:image" content="https://dougrakel.github.io/assets/img/og-image.png">
   <meta property="og:url" content="https://dougrakel.github.io/">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://dougrakel.github.io/">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,8 +19,9 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to Main Content</a>
   <header class="site-header">
-    <nav class="nav container">
+    <nav class="nav container" aria-label="Site">
       <a class="brand" href="#top"><img src="assets/img/logo-dr.svg" alt="" width="34" height="34">Doug Rakel</a>
       <div class="nav-links">
         <a href="#lessons">Lessons</a>
@@ -30,9 +32,9 @@
     </nav>
   </header>
 
-  <main id="top">
+  <main id="main">
     <section class="hero container">
-      <img class="avatar-logo" src="assets/img/logo-dr.svg" alt="DR logo for Douglas Rakel" width="128" height="128">
+      <img class="avatar-logo" src="assets/img/logo-dr.svg" alt="DR logo for Doug Rakel" width="128" height="128">
       <h1>Hi, I'm Doug Rakel</h1>
       <p class="tagline">Special Education · Curriculum &amp; Instructional Design · AI-Enabled Learning</p>
       <p class="seeking">Looking for work where AI and education meet, or in learning experience design, curriculum development, and special education consulting · Seattle area</p>
@@ -53,55 +55,56 @@
           <button type="button" class="chip" aria-pressed="false" data-filter="social">Social Studies</button>
           <button type="button" class="chip" aria-pressed="false" data-filter="iep">IEP</button>
         </div>
+        <p class="sr-only" id="filter-status" role="status"></p>
         <div class="grid" id="lesson-grid">
           <article class="card" data-type="social">
             <a class="card-thumb" href="lessons/amendments-unit/" aria-hidden="true" tabindex="-1"><img src="assets/thumbnails/amendments.svg" alt=""></a>
             <h3>Amendments to the U.S. Constitution</h3>
             <p>Social Studies · Grade 8</p>
             <div class="tags"><span>Four Reading Levels</span></div>
-            <div class="card-actions"><a class="btn btn-small" href="lessons/amendments-unit/">View Materials</a></div>
+            <div class="card-actions"><a class="btn btn-small" href="lessons/amendments-unit/" aria-label="View Materials: Amendments to the U.S. Constitution">View Materials</a></div>
           </article>
           <article class="card" data-type="ela math">
             <a class="card-thumb" href="lessons/early-literacy-numeracy/" aria-hidden="true" tabindex="-1"><img src="assets/thumbnails/early-literacy.svg" alt=""></a>
             <h3>Early Literacy &amp; Numeracy Worksheets</h3>
             <p>ELA &amp; Math · Individualized</p>
             <div class="tags"><span>Independent Work</span></div>
-            <div class="card-actions"><a class="btn btn-small" href="lessons/early-literacy-numeracy/">View Materials</a></div>
+            <div class="card-actions"><a class="btn btn-small" href="lessons/early-literacy-numeracy/" aria-label="View Materials: Early Literacy &amp; Numeracy Worksheets">View Materials</a></div>
           </article>
           <article class="card" data-type="ela">
             <a class="card-thumb" href="lessons/ela-resource-class/" aria-hidden="true" tabindex="-1"><img src="assets/thumbnails/ela-resource.svg" alt=""></a>
             <h3>ELA Resource Class</h3>
             <p>ELA · Middle School Special Education</p>
             <div class="tags"><span>Three Reading Levels</span></div>
-            <div class="card-actions"><a class="btn btn-small" href="lessons/ela-resource-class/">View Materials</a></div>
+            <div class="card-actions"><a class="btn btn-small" href="lessons/ela-resource-class/" aria-label="View Materials: ELA Resource Class">View Materials</a></div>
           </article>
           <article class="card" data-type="science">
             <a class="card-thumb" href="lessons/science-unit-7-3/" aria-hidden="true" tabindex="-1"><img src="assets/thumbnails/science.svg" alt=""></a>
             <h3>Leveled Readings for OpenSciEd Unit 7.3</h3>
             <p>Science · Middle School</p>
             <div class="tags"><span>Four Reading Levels</span></div>
-            <div class="card-actions"><a class="btn btn-small" href="lessons/science-unit-7-3/">View Materials</a></div>
+            <div class="card-actions"><a class="btn btn-small" href="lessons/science-unit-7-3/" aria-label="View Materials: Leveled Readings for OpenSciEd Unit 7.3">View Materials</a></div>
           </article>
           <article class="card" data-type="iep">
             <a class="card-thumb" href="lessons/present-levels/" aria-hidden="true" tabindex="-1"><img src="assets/thumbnails/present-levels.svg" alt=""></a>
             <h3>Present Levels and Annual Goals</h3>
             <p>IEP Writing · Grade 7</p>
             <div class="tags"><span>Sample Student</span></div>
-            <div class="card-actions"><a class="btn btn-small" href="lessons/present-levels/">View Sample</a></div>
+            <div class="card-actions"><a class="btn btn-small" href="lessons/present-levels/" aria-label="View Sample: Present Levels and Annual Goals">View Sample</a></div>
           </article>
           <article class="card" data-type="iep">
             <a class="card-thumb" href="lessons/behavior-plan/" aria-hidden="true" tabindex="-1"><img src="assets/thumbnails/behavior-plan.svg" alt=""></a>
             <h3>Behavior Intervention Plan</h3>
             <p>Behavior Plan · Grade 7</p>
             <div class="tags"><span>Sample Student</span></div>
-            <div class="card-actions"><a class="btn btn-small" href="lessons/behavior-plan/">View Sample</a></div>
+            <div class="card-actions"><a class="btn btn-small" href="lessons/behavior-plan/" aria-label="View Sample: Behavior Intervention Plan">View Sample</a></div>
           </article>
           <article class="card" data-type="iep">
             <a class="card-thumb" href="lessons/iep-meeting-slides/" aria-hidden="true" tabindex="-1"><img src="assets/thumbnails/iep-meeting.svg" alt=""></a>
             <h3>IEP Meeting Presentation</h3>
             <p>IEP Meeting · Grade 7</p>
             <div class="tags"><span>English &amp; Spanish</span></div>
-            <div class="card-actions"><a class="btn btn-small" href="lessons/iep-meeting-slides/">View Slides</a></div>
+            <div class="card-actions"><a class="btn btn-small" href="lessons/iep-meeting-slides/" aria-label="View Slides: IEP Meeting Presentation">View Slides</a></div>
           </article>
         </div>
       </div>
@@ -117,7 +120,7 @@
           <p>Turns daily behavior tallies into weekly reports for administrators and IEP teams, with trends, heatmaps, and notes.</p>
           <div class="tags"><span>Excel</span><span>Data Visualization</span><span>JavaScript</span><span>Special Education</span></div>
           <div class="card-actions">
-            <a class="btn btn-small" href="tools/behavior-tracker/">Open Dashboard</a>
+            <a class="btn btn-small" href="tools/behavior-tracker/" aria-label="Open Dashboard: Behavior Tracker">Open Dashboard</a>
           </div>
         </article>
         <article class="card">
@@ -126,9 +129,9 @@
           <p>Case-management platform for oral &amp; maxillofacial teleradiology. I directed AI tools to design and build the whole product, from the marketing site to the interactive demo.</p>
           <div class="tags"><span>AI-Directed Build</span><span>React</span><span>TypeScript</span><span>Design System</span></div>
           <div class="card-actions">
-            <a class="btn btn-small" href="https://dougrakel.github.io/Plumara-Static/">View Site</a>
-            <a class="btn btn-small btn-outline" href="https://dougrakel.github.io/Plumara-Static/demo/">Try Demo</a>
-            <a class="btn btn-small btn-outline" href="https://github.com/dougrakel/Plumara-Static">Source Code</a>
+            <a class="btn btn-small" href="https://dougrakel.github.io/Plumara-Static/" aria-label="View Site: Plumara">View Site</a>
+            <a class="btn btn-small btn-outline" href="https://dougrakel.github.io/Plumara-Static/demo/" aria-label="Try Demo: Plumara">Try Demo</a>
+            <a class="btn btn-small btn-outline" href="https://github.com/dougrakel/Plumara-Static" aria-label="Source Code: Plumara">Source Code</a>
           </div>
         </article>
         <article class="card">
@@ -137,7 +140,7 @@
           <p>Builds and compares school master schedules from sections, teachers, rooms, and student course requests. I directed AI tools to build it. Demo data.</p>
           <div class="tags"><span>AI-Directed Build</span><span>School Scheduling</span><span>What-If Scenarios</span></div>
           <div class="card-actions">
-            <a class="btn btn-small" href="https://dougrakel.github.io/Master-Scheduling-Static/">Try Demo</a>
+            <a class="btn btn-small" href="https://dougrakel.github.io/Master-Scheduling-Static/" aria-label="Try Demo: Master Scheduling">Try Demo</a>
           </div>
         </article>
         <article class="card">
@@ -146,7 +149,7 @@
           <p>Gathers rental listings from several sites, merges duplicates, and shows them on one interactive map. Demo data.</p>
           <div class="tags"><span>JavaScript</span><span>Leaflet</span><span>Ruby</span><span>Data Aggregation</span></div>
           <div class="card-actions">
-            <a class="btn btn-small" href="projects/eastside-rental-map/">View Project</a>
+            <a class="btn btn-small" href="projects/eastside-rental-map/" aria-label="View Project: Eastside Rental Map">View Project</a>
           </div>
         </article>
       </div>
@@ -155,7 +158,7 @@
 
     <section id="about" class="section container">
       <h2>About Me</h2>
-      <p class="lead">Educator and curriculum developer with 10+ years designing instruction, assessments, and accessible learning materials. I use Universal Design for Learning and multi-step AI workflows to build leveled curricula, and I hold an M.S. and B.S. in Data Analytics.</p>
+      <p class="lead">Educator and curriculum developer with 10+ years designing instruction, assessments, and accessible learning materials. I use Universal Design for Learning and multi-step AI workflows to build leveled curricula, and I hold an M.S. in Special Education and an M.S. and B.S. in Data Analytics.</p>
 
       <div class="stats">
         <div class="stat"><strong>10+</strong><span>Years in Education</span></div>
@@ -174,11 +177,11 @@
 
       <h3 class="sub-heading">Experience</h3>
       <ol class="timeline">
-        <li><span class="when">2025 – Present</span><details><summary><h4>Special Education Teacher (Resource)</h4><p>Middle School · LWSD</p></summary><ul><li>Design and deliver UDL-based instruction that makes grade-level content accessible to each learner</li><li>Co-plan with science and social studies teachers to adapt lessons and accommodations</li><li>Write IEPs with present levels, measurable goals, and accommodation lists teachers can use in class</li><li>Build Excel progress-monitoring trackers and present progress data at IEP meetings</li><li>Train teachers and paraeducators, and mentor a student teacher</li></ul></details></li>
-        <li><span class="when">2022 – 2025</span><details><summary><h4>Special Education Teacher &amp; Department Head</h4><p>Elementary School · LWSD</p></summary><ul><li>Led the special education department, coordinating with staff, administrators, and families</li><li>Wrote and reviewed IEPs for clarity, measurable goals, and IDEA compliance</li><li>Coordinated IEP meeting schedules and annual review timelines across caseloads</li><li>Trained teachers and paraeducators on accommodations and supports</li><li>Served on the Building Labor Management Team and as union representative</li></ul></details></li>
-        <li><span class="when">Summers 2024 – 2026</span><details><summary><h4>Summer Program Teacher, K-12 Special Education</h4><p>LWSD</p></summary><ul><li>Taught K-12 students with IEPs, adapting instruction to each student's goals</li><li>Prepared teachers and paraeducators to support each student's goals</li></ul></details></li>
-        <li><span class="when">2022</span><details><summary><h4>Long-Term Substitute, Special Education</h4><p>Elementary School · LWSD</p></summary><ul><li>Stepped into an active caseload mid-year, continuing IEP services and progress monitoring</li><li>Guided teachers and paraeducators in supporting students with disabilities</li></ul></details></li>
-        <li><span class="when">2011 – 2018</span><details><summary><h4>Special Education, Computer Lab &amp; 4th Grade Teacher</h4><p>Elementary Schools · Montana and Idaho</p></summary><ul><li>Coached teachers and paraeducators on supporting students with IEPs</li><li>As technology mentor, trained teachers on classroom devices and web tools</li></ul></details></li>
+        <li><span class="when">2025 – Present</span><details><summary><h4>Special Education Teacher (Resource)</h4><span class="where">Middle School · Lake Washington School District (LWSD)</span></summary><ul><li>Design and deliver UDL-based instruction that makes grade-level content accessible to each learner</li><li>Co-plan with science and social studies teachers to adapt lessons and accommodations</li><li>Write IEPs with present levels, measurable goals, and accommodation lists teachers can use in class</li><li>Build Excel progress-monitoring trackers and present progress data at IEP meetings</li><li>Train teachers and paraeducators, and mentor a student teacher</li></ul></details></li>
+        <li><span class="when">2022 – 2025</span><details><summary><h4>Special Education Teacher &amp; Department Head</h4><span class="where">Elementary School · LWSD</span></summary><ul><li>Led the special education department, coordinating with staff, administrators, and families</li><li>Wrote and reviewed IEPs for clarity, measurable goals, and IDEA compliance</li><li>Coordinated IEP meeting schedules and annual review timelines across caseloads</li><li>Trained teachers and paraeducators on accommodations and supports</li><li>Served on the Building Labor Management Team and as union representative</li></ul></details></li>
+        <li><span class="when">Summers 2024 – 2026</span><details><summary><h4>Summer Program Teacher, K-12 Special Education</h4><span class="where">LWSD</span></summary><ul><li>Taught K-12 students with IEPs, adapting instruction to each student's goals</li><li>Prepared teachers and paraeducators to support each student's goals</li></ul></details></li>
+        <li><span class="when">2022</span><details><summary><h4>Long-Term Substitute, Special Education</h4><span class="where">Elementary School · LWSD</span></summary><ul><li>Stepped into an active caseload mid-year, continuing IEP services and progress monitoring</li><li>Guided teachers and paraeducators in supporting students with disabilities</li></ul></details></li>
+        <li><span class="when">2011 – 2018</span><details><summary><h4>Special Education, Computer Lab &amp; 4th Grade Teacher</h4><span class="where">Elementary Schools · Montana and Idaho</span></summary><ul><li>Coached teachers and paraeducators on supporting students with IEPs</li><li>As technology mentor, trained teachers on classroom devices and web tools</li></ul></details></li>
       </ol>
 
       <h3 class="sub-heading">Education</h3>
@@ -196,16 +199,16 @@
         <h2>Get in Touch</h2>
         <div class="hero-actions">
           <a class="btn" href="mailto:dougrakel@gmail.com">Email Me</a>
-          <a class="btn btn-outline" href="https://github.com/dougrakel">GitHub</a>
+          <a class="btn btn-outline" href="https://github.com/dougrakel" target="_blank" rel="noopener">GitHub</a>
           <a class="btn btn-outline" href="https://www.linkedin.com/in/douglas-rakel-a8879335" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn btn-outline" href="assets/docs/douglas-rakel-resume.pdf" target="_blank" rel="noopener">Download Resume</a>
+          <a class="btn btn-outline" href="assets/docs/douglas-rakel-resume.pdf" download>Download Resume</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container">© <span id="year"></span> Doug Rakel</div>
+    <div class="container">© <span id="year">2026</span> Doug Rakel</div>
   </footer>
 
   <script src="assets/js/main.js"></script>

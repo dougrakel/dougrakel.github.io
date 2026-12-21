@@ -11,5 +11,7 @@ chips.forEach((chip) => {
     lessons.forEach((card) => {
       card.classList.toggle("hidden", f !== "all" && !card.dataset.type.split(" ").includes(f));
     });
+    const n = document.querySelectorAll("#lesson-grid .card:not(.hidden)").length;
+    document.getElementById("filter-status").textContent = n + (n === 1 ? " lesson shown" : " lessons shown");
   });
 });
