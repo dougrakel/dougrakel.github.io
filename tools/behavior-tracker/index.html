@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Behavior Tracker | Doug Rakel</title>
+  <meta name="description" content="An interactive behavior tracking dashboard that turns daily tallies into weekly reports for administrators and IEP teams. Sample data.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Behavior Tracker | Doug Rakel">
+  <meta property="og:description" content="Turns daily behavior tallies into weekly reports for administrators and IEP teams. Sample data.">
+  <meta property="og:image" content="https://dougrakel.github.io/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="tracker.css">
+</head>
+<body>
+  <header class="site-header no-print">
+    <nav class="nav container">
+      <a class="brand" href="../../"><img src="../../assets/img/logo-dr.svg" alt="" width="34" height="34">Doug Rakel</a>
+      <div class="nav-links">
+        <a href="../../#lessons">Lessons</a>
+        <a href="../../#projects">Projects</a>
+        <a href="../../#about">About</a>
+        <a class="btn btn-small" href="../../#contact">Get in Touch</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="lesson-hero container">
+      <a class="back-link no-print" href="../../#projects">← Back to Projects</a>
+      <div class="badges"><span class="badge">Data Reporting</span><span class="badge">Special Education</span><span class="badge">Excel</span></div>
+      <h1>Behavior Tracker</h1>
+      <ul class="facts">
+        <li>Turns daily paper tally sheets into a weekly report for administrators and IEP teams</li>
+        <li>Six behaviors, tracked by student, class period, and day</li>
+        <li>Sample data: every student, count, and note is fictional</li>
+      </ul>
+      <div class="hero-actions left no-print">
+        <a class="btn btn-small btn-outline" href="Behavior%20Tracker%20-%20Sample%20Students.xlsx" download>Download Excel Version</a>
+      </div>
+    </section>
+
+    <div class="controls-bar">
+      <div class="container controls">
+        <label>Student<select id="f-student"></select></label>
+        <label>From<select id="f-from"></select></label>
+        <label>To<select id="f-to"></select></label>
+        <span class="showing" id="showing"></span>
+        <button class="btn btn-small no-print" id="print-btn" type="button">Print Report</button>
+      </div>
+    </div>
+
+    <section class="container tsec">
+      <h2>At a Glance</h2>
+      <div class="kpis" id="kpis"></div>
+      <div id="intervention"></div>
+    </section>
+
+    <section class="container tsec">
+      <h2>Weekly Trend</h2>
+      <div class="panel"><div class="legend" id="trend-legend"></div><div class="chart" id="trend"></div></div>
+      <details class="table-toggle"><summary>Show Weekly Table</summary><div class="tbl-wrap" id="weekly-table"></div></details>
+    </section>
+
+    <section class="container tsec">
+      <h2>By Behavior</h2>
+      <div class="multiples" id="multiples"></div>
+    </section>
+
+    <section class="container tsec">
+      <h2>When It Happens</h2>
+      <div class="two-col">
+        <div class="panel"><h3>Challenging Behaviors by Class Period</h3><div class="chart" id="by-period"></div></div>
+        <div class="panel"><h3>Challenging Behaviors by Day of Week</h3><div class="chart" id="by-day"></div></div>
+      </div>
+      <div class="panel"><h3>Class Period × Week</h3><div class="heat-wrap" id="heatmap"></div><div class="heat-key" id="heat-key"></div></div>
+      <details class="table-toggle"><summary>Show Class Period Table</summary><div class="tbl-wrap" id="period-table"></div></details>
+    </section>
+
+    <section class="container tsec">
+      <h2>Week Detail</h2>
+      <div class="controls inline no-print"><label>Week<select id="f-week"></select></label></div>
+      <div class="two-col">
+        <div class="panel"><h3>Totals by Behavior</h3><div class="chart" id="week-behavior"></div></div>
+        <div class="panel"><h3>Counts by Day</h3><div class="tbl-wrap" id="week-days"></div></div>
+      </div>
+    </section>
+
+    <section class="container tsec">
+      <h2>Notes Log</h2>
+      <div id="notes"></div>
+    </section>
+
+    <section class="container tsec no-print">
+      <h2>Data Entry</h2>
+      <form class="panel entry-form" id="entry-form">
+        <label>Week of<select name="w" required></select></label>
+        <label>Day<select name="d"><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option>Week total</option></select></label>
+        <label>Student<input name="s" maxlength="4" required placeholder="MV"></label>
+        <label>Period<input name="p" type="number" min="1" max="8" required value="1"></label>
+        <label>FD<input name="c0" type="number" min="0" value="0"></label>
+        <label>RW<input name="c1" type="number" min="0" value="0"></label>
+        <label>OL<input name="c2" type="number" min="0" value="0"></label>
+        <label>PA<input name="c3" type="number" min="0" value="0"></label>
+        <label>LC<input name="c4" type="number" min="0" value="0"></label>
+        <label>OD<input name="c5" type="number" min="0" value="0"></label>
+        <label class="check"><input name="a" type="checkbox"> Absent</label>
+        <label class="wide">Notes<input name="n" placeholder="What happened before / what helped"></label>
+        <button class="btn btn-small" type="submit">Add Entry</button>
+        <p class="form-note">Entries you add update every chart on this page and stay in this browser tab only.</p>
+      </form>
+      <details class="table-toggle"><summary>Show All Entries</summary><div class="tbl-wrap tall" id="raw-table"></div></details>
+    </section>
+
+    <section class="container tsec">
+      <h2>Behavior Definitions</h2>
+      <div class="defs" id="defs"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container">© <span id="year"></span> Doug Rakel</div></footer>
+  <div class="tip" id="tip" role="tooltip"></div>
+  <script src="data.js"></script>
+  <script src="tracker.js"></script>
+</body>
+</html>

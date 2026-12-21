@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405">
+  <rect width="720" height="405" fill="#f3e4b8"/>
+  <g stroke="#4b3b31" stroke-width="8" stroke-linejoin="round" font-family="Nunito, Arial Rounded MT Bold, Arial, sans-serif" font-weight="800" font-size="76" text-anchor="middle">
+    <g transform="translate(250 255) rotate(-6)"><rect x="-62" y="-62" width="124" height="124" rx="22" fill="#f2d9d2"/><text y="27" fill="#4b3b31" stroke="none">A</text></g>
+    <g transform="translate(395 255) rotate(4)"><rect x="-62" y="-62" width="124" height="124" rx="22" fill="#dfe6cf"/><text y="27" fill="#4b3b31" stroke="none">B</text></g>
+    <g transform="translate(322 130) rotate(-2)"><rect x="-62" y="-62" width="124" height="124" rx="22" fill="#d8e4e5"/><text y="27" fill="#4b3b31" stroke="none">1</text></g>
+    <g transform="translate(520 255) rotate(-3)"><rect x="-55" y="-55" width="110" height="110" rx="20" fill="#e9dae1"/><text y="24" font-size="66" fill="#4b3b31" stroke="none">2</text></g>
+  </g>
+</svg>

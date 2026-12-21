@@ -1,0 +1,75 @@
+# Doug Rakel – Portfolio
+
+Source for [dougrakel.github.io](https://dougrakel.github.io/): lessons, special education documents, and projects by Doug Rakel.
+
+The site is plain HTML, CSS, and JavaScript. There is no build step. GitHub Pages serves the `main` branch as is.
+
+## Contents
+
+| Page | Path |
+|---|---|
+| Home | `index.html` |
+| Amendments to the U.S. Constitution | `lessons/amendments-unit/` |
+| Early Literacy & Numeracy Worksheets | `lessons/early-literacy-numeracy/` |
+| ELA Resource Class | `lessons/ela-resource-class/` |
+| Leveled Readings for OpenSciEd Unit 7.3 | `lessons/science-unit-7-3/` |
+| Present Levels and Annual Goals | `lessons/present-levels/` |
+| Behavior Intervention Plan | `lessons/behavior-plan/` |
+| IEP Meeting Presentation | `lessons/iep-meeting-slides/` |
+| Behavior Tracker | `tools/behavior-tracker/` |
+| Eastside Rental Map | `projects/eastside-rental-map/` |
+| Not Found | `404.html` |
+
+## Folder Structure
+
+```
+assets/
+  css/          Shared stylesheet
+  js/           Shared scripts
+  img/          Logo, favicon, and link preview image
+  thumbnails/   Card images for the home page
+  docs/         Resume
+lessons/        One folder per sample, each with its page and files
+projects/       Project demos
+tools/          Interactive tools
+scripts/        Python scripts that generate some pages and data
+```
+
+## Preview Locally
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+## Scripts
+
+The scripts need Python 3.11 or later. `build_lessons.py` also needs `pdftoppm` (from Poppler).
+
+```bash
+pip install -r scripts/requirements.txt
+```
+
+| Script | What it does |
+|---|---|
+| `scripts/build_lessons.py` | Builds the four lesson pages, previews, and file lists from the unpacked lesson folders |
+| `scripts/build_iep_slides.py` | Builds the IEP Meeting Presentation page from the PowerPoint file |
+| `scripts/make_rental_data.py` | Generates the made-up listings for the rental map |
+
+Edits made directly to a generated page are lost when its script runs again.
+
+## Sample Data
+
+All students, schools, scores, and dates in the special education samples are fictional. The behavior tracker and the rental map use made-up data.
+
+## Credits
+
+- [Leaflet](https://leafletjs.com/) and [Leaflet.markercluster](https://github.com/Leaflet/Leaflet.markercluster), included in `projects/eastside-rental-map/vendor/` with their licenses
+- Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
+- Molecule image from [OpenSciEd](https://openscied.org/), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [Nunito](https://fonts.google.com/specimen/Nunito) font, served by Google Fonts
+
+## License
+
+© 2026 Doug Rakel. All rights reserved. Third-party code and media keep their own licenses.

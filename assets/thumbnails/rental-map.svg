@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" width="720" height="405">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e4ecea"/>
+      <stop offset="1" stop-color="#d8e4e5"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="405" fill="url(#bg)"/>
+  <!-- soft map backdrop: lake and streets -->
+  <path d="M60 -10 C 90 80, 40 160, 80 240 S 70 360, 110 420 L -10 420 L -10 -10 Z" fill="#c3d8db"/>
+  <g stroke="#fffdf8" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.9">
+    <path d="M140 70 L 720 110"/>
+    <path d="M150 300 L 720 270"/>
+    <path d="M300 -10 C 320 120, 280 260, 330 420"/>
+    <path d="M560 -10 L 600 420"/>
+  </g>
+  <g stroke="#fffdf8" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.8">
+    <path d="M140 185 L 720 190"/>
+    <path d="M430 -10 L 450 420"/>
+  </g>
+  <!-- small pins in the background -->
+  <g opacity="0.55">
+    <path d="M520 150 c-9 0 -16 7 -16 16 c0 12 16 26 16 26 s16 -14 16 -26 c0 -9 -7 -16 -16 -16z" fill="#d38d68"/>
+    <path d="M205 255 c-9 0 -16 7 -16 16 c0 12 16 26 16 26 s16 -14 16 -26 c0 -9 -7 -16 -16 -16z" fill="#e2ab8c"/>
+    <path d="M630 300 c-9 0 -16 7 -16 16 c0 12 16 26 16 26 s16 -14 16 -26 c0 -9 -7 -16 -16 -16z" fill="#e2ab8c"/>
+  </g>
+  <!-- main pin with house -->
+  <g transform="translate(360 196)">
+    <ellipse cx="0" cy="92" rx="38" ry="9" fill="#e2ab8c" opacity="0.15"/>
+    <path d="M0 -104 C -52 -104 -86 -68 -86 -22 C -86 30 -20 70 0 92 C 20 70 86 30 86 -22 C 86 -68 52 -104 0 -104 Z" fill="#e2ab8c"/>
+    <circle cx="0" cy="-24" r="58" fill="#fffdf8"/>
+    <!-- house -->
+    <path d="M-34 -24 L 0 -54 L 34 -24" fill="none" stroke="#4b3b31" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-24 -30 L -24 8 Q -24 14 -18 14 L 18 14 Q 24 14 24 8 L 24 -30" fill="none" stroke="#4b3b31" stroke-width="9" stroke-linejoin="round"/>
+    <rect x="-8" y="-10" width="16" height="24" rx="4" fill="#d38d68" stroke="#4b3b31" stroke-width="4"/>
+  </g>
+</svg>

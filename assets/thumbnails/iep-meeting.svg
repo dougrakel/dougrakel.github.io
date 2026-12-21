@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405">
+  <rect width="720" height="405" fill="#d8e4e5"/>
+  <g stroke="#4b3b31" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M300 290 L270 345 M360 290 L360 345 M420 290 L450 345" fill="none"/>
+    <rect x="215" y="85" width="290" height="205" rx="16" fill="#fffdf8"/>
+    <g stroke="none">
+      <rect x="250" y="210" width="34" height="50" rx="6" fill="#dfe6cf"/>
+      <rect x="296" y="180" width="34" height="80" rx="6" fill="#f3e4b8"/>
+      <rect x="342" y="150" width="34" height="110" rx="6" fill="#e2ab8c"/>
+    </g>
+    <g fill="none" stroke-width="6">
+      <rect x="250" y="210" width="34" height="50" rx="6"/>
+      <rect x="296" y="180" width="34" height="80" rx="6"/>
+      <rect x="342" y="150" width="34" height="110" rx="6"/>
+      <path d="M250 120 L350 120" stroke="#e2ab8c" stroke-width="7"/>
+    </g>
+    <path d="M410 140 h60 a14 14 0 0 1 14 14 v30 a14 14 0 0 1 -14 14 h-30 l-16 16 v-16 h-14 a14 14 0 0 1 -14 -14 v-30 a14 14 0 0 1 14 -14 z" fill="#f2d9d2" stroke-width="6"/>
+    <path d="M500 70 h70 a14 14 0 0 1 14 14 v30 a14 14 0 0 1 -14 14 h-14 v16 l-16 -16 h-40 a14 14 0 0 1 -14 -14 v-30 a14 14 0 0 1 14 -14 z" fill="#dfe6cf" stroke-width="6"/>
+  </g>
+  <g font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="26" fill="#4b3b31" text-anchor="middle">
+    <text x="440" y="178">EN</text>
+    <text x="535" y="108">ES</text>
+  </g>
+</svg>
