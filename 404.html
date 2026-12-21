@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page Not Found | Doug Rakel</title>
+  <meta name="description" content="This page could not be found on Doug Rakel's portfolio.">
+  <meta name="robots" content="noindex">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,8 +13,9 @@
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to Main Content</a>
   <header class="site-header">
-    <nav class="nav container">
+    <nav class="nav container" aria-label="Site">
       <a class="brand" href="/"><img src="/assets/img/logo-dr.svg" alt="" width="34" height="34">Doug Rakel</a>
       <div class="nav-links">
         <a href="/#lessons">Lessons</a>
@@ -22,11 +25,12 @@
       </div>
     </nav>
   </header>
-  <main class="hero container">
+  <main id="main" class="hero container">
     <div class="avatar" aria-hidden="true">?</div>
     <h1>Page Not Found</h1>
-    <p class="tagline">That page moved or never existed.</p>
+    <p class="tagline">That page has moved or does not exist.</p>
     <div class="hero-actions"><a class="btn" href="/">Go to Home Page</a></div>
   </main>
+  <footer class="site-footer"><div class="container">© 2026 Doug Rakel</div></footer>
 </body>
 </html>

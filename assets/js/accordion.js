@@ -3,6 +3,10 @@ const all = document.querySelectorAll(".acc details"), btn = document.getElement
 const sync = () => { btn.textContent = [...all].every((d) => d.open) ? "Collapse All" : "Expand All"; };
 btn.addEventListener("click", () => { const open = btn.textContent === "Expand All"; all.forEach((d) => (d.open = open)); sync(); });
 all.forEach((d) => d.addEventListener("toggle", sync));
+// Print every section, then restore what was open
+let wasOpen = null;
+window.addEventListener("beforeprint", () => { wasOpen = [...all].map((d) => d.open); all.forEach((d) => (d.open = true)); });
+window.addEventListener("afterprint", () => { if (wasOpen) all.forEach((d, i) => (d.open = wasOpen[i])); wasOpen = null; sync(); });
 const rail = document.querySelectorAll(".pl-rail a");
 rail.forEach((a) => a.addEventListener("click", (e) => {
   const d = document.querySelector(a.getAttribute("href"));

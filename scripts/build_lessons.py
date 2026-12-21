@@ -46,6 +46,8 @@ PAGE = """<!DOCTYPE html>
   <meta property="og:description" content="{desc}">
   <meta property="og:image" content="https://dougrakel.github.io/assets/img/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:url" content="https://dougrakel.github.io/lessons/{slug}/">
+  <link rel="canonical" href="https://dougrakel.github.io/lessons/{slug}/">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,8 +55,9 @@ PAGE = """<!DOCTYPE html>
   <link rel="stylesheet" href="../../assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to Main Content</a>
   <header class="site-header">
-    <nav class="nav container">
+    <nav class="nav container" aria-label="Site">
       <a class="brand" href="../../"><img src="../../assets/img/logo-dr.svg" alt="" width="34" height="34">Doug Rakel</a>
       <div class="nav-links">
         <a href="../../#lessons">Lessons</a>
@@ -64,7 +67,7 @@ PAGE = """<!DOCTYPE html>
       </div>
     </nav>
   </header>
-  <main>
+  <main id="main">
     <section class="lesson-hero container">
       <a class="back-link" href="../../#lessons">← Back to Lessons</a>
       <div class="badges">{badges}</div>
@@ -77,7 +80,7 @@ PAGE = """<!DOCTYPE html>
     </section>
 {sections}
   </main>
-  <footer class="site-footer"><div class="container">© <span id="year"></span> Doug Rakel</div></footer>
+  <footer class="site-footer"><div class="container">© <span id="year">2026</span> Doug Rakel</div></footer>
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
@@ -105,14 +108,14 @@ def build(slug, cfg):
         rel,cap=pv[0],pv[1]; page=pv[2] if len(pv)>2 else 1
         img=f"img/preview-{i+1}.png"; thumb(os.path.join(src,rel), os.path.join(out,img), page=page)
         link=href(rel)+(f"#page={page}" if page>1 else "")
-        prev.append(f'<a class="preview" href="{e(link)}" target="_blank" rel="noopener"><img src="{img}" alt="{e(cap)}, page {page}" loading="lazy"><span>{e(cap)}</span></a>')
+        prev.append(f'<a class="preview" href="{e(link)}" target="_blank" rel="noopener"><img src="{img}" alt="" loading="lazy"><span>{e(cap)}</span></a>')
     secs=[]
     for sec in cfg["sections"](src):
         body=""
         if sec.get("sub"): body+=f'<p class="section-sub">{e(sec["sub"])}</p>'
         if "grid" in sec:
             cols,rows=sec["grid"]
-            body+='<div class="level-table-wrap"><table class="level-table"><thead><tr><th></th>'+"".join(f'<th scope="col">{e(c)}</th>' for c in cols)+"</tr></thead><tbody>"
+            body+='<div class="level-table-wrap"><table class="level-table"><thead><tr><td></td>'+"".join(f'<th scope="col">{e(c)}</th>' for c in cols)+"</tr></thead><tbody>"
             for rlabel,cells in rows:
                 body+=f'<tr><th scope="row">{e(rlabel)}</th>'+"".join(f'<td><a class="btn btn-small btn-outline" href="{e(href(c))}" target="_blank" rel="noopener" aria-label="Open {e(rlabel)}, {e(cols[ci])}">Open</a></td>' if c else "<td></td>" for ci,c in enumerate(cells))+"</tr>"
             body+="</tbody></table></div>"
@@ -122,7 +125,7 @@ def build(slug, cfg):
             body+='<ul class="file-list">'+"".join(file_row(href(r),lab) for r,lab in items)+"</ul>"
         secs.append(f'    <section class="container lesson-section"><h2>{e(sec["title"])}</h2>{body}</section>')
     credit=f'\n      <p class="credit">{cfg["credit"]}</p>' if cfg.get("credit") else ""
-    page=PAGE.format(title=e(cfg["title"]), desc=e(cfg["desc"]), credit=credit, preview_title=e(cfg.get("preview_title","Preview")),
+    page=PAGE.format(slug=slug, title=e(cfg["title"]), desc=e(cfg["desc"]), credit=credit, preview_title=e(cfg.get("preview_title","Preview")),
         badges="".join(f'<span class="badge">{e(b)}</span>' for b in cfg["badges"]),
         facts="".join(f"<li>{e(f)}</li>" for f in cfg["facts"]),
         previews="".join(prev), sections="\n".join(secs))
@@ -231,6 +234,7 @@ CFG={
  "ela-resource-class":{"src":"resource","title":"ELA Resource Class","badges":["ELA","Middle School","Special Education"],"label":res_label,
    "desc":"Middle school special education ELA lessons, each built at three reading levels.",
    "facts":["One complete lesson from each quarter of a 181-day curriculum, plus a stand-alone passage","Every lesson built at three reading levels: Level 0 (decodable), Level 4, and Level 6","Each lesson includes student packets, a class set, slides, answer keys, a teacher guide, and a script"],
+   "credit":'Word work follows the lesson sequence of <a href="https://ufli.education.ufl.edu/foundations/" target="_blank" rel="noopener">UFLI Foundations</a>.',
    "preview_title":"One Passage, Three Levels",
    "previews":[(f"{R}/1 Quarter 1 - Week 3 Monday (short i, simile, main idea)/Q1 W03 D1 Mon Level {l}.pdf",LEVEL_NAME[l],4) for l in "046"]+[(f"{R}/4 Quarter 4 - Week 5 Thursday (research project 2, orcas)/Research - Paragraph Outline - Stacked Boxes.pdf","Research Outline")],
    "sections":res_sections},

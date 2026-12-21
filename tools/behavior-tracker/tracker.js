@@ -16,7 +16,7 @@
     MV: { week: "2026-09-28", label: "Door check-in and choice of task order" },
     NE: { week: "2026-09-21", label: "Break pass" },
   };
-  const C_CHAL = "#c4613a", C_FD = "#1e9a88";
+  const C_CHAL = "#c4613a", C_FD = "#5f7d4e";
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const fmt = (v, d = 1) => (v == null || isNaN(v) ? "–" : v.toFixed(d));
@@ -26,7 +26,7 @@
 
   // ---------- state ----------
   let weeks = [];
-  const state = { student: "All students", from: null, to: null, week: null };
+  const state = { student: "All Students", from: null, to: null, week: null };
   function refreshWeeks() {
     const ws = [...new Set(rows.map((r) => r.w))].sort();
     const first = ws[0], last = ws[ws.length - 1];
@@ -36,7 +36,7 @@
   // ---------- calculations (same rules as the workbook) ----------
   const days = (r) => (r.a ? 0 : 1) + (r.d === "Week total" ? 4 : 0);
   const val = (r, i) => (r.a ? 0 : r.c[i] || 0);
-  const forStudent = (rs) => (state.student === "All students" ? rs : rs.filter((r) => r.s === state.student));
+  const forStudent = (rs) => (state.student === "All Students" ? rs : rs.filter((r) => r.s === state.student));
   function weekly(rs, w) {
     // average per class period: average each period across its days, then average the periods reporting
     const wr = rs.filter((r) => r.w === w);
@@ -128,7 +128,7 @@
   function rangeWeeks() { return weeks.filter((w) => w >= state.from && w <= state.to); }
   function syncUrl() {
     const q = new URLSearchParams();
-    if (state.student !== "All students") q.set("student", state.student);
+    if (state.student !== "All Students") q.set("student", state.student);
     if (state.from !== weeks[0]) q.set("from", state.from);
     if (state.to !== weeks[weeks.length - 1]) q.set("to", state.to);
     history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
@@ -147,7 +147,7 @@
     const early = k ? mean(withData.slice(0, k).map((x) => x.chal)) : null, late = k ? mean(withData.slice(-k).map((x) => x.chal)) : null;
     const chg = early ? ((late - early) / early) * 100 : null;
     const absences = rs.filter((r) => r.a).length, notes = rs.filter((r) => r.n).length;
-    const chgHtml = chg == null ? "–" : `<span class="${chg <= 0 ? "good" : "bad"}">${chg <= 0 ? "▼" : "▲"} ${Math.abs(chg).toFixed(0)}%</span>`;
+    const chgHtml = chg == null ? "–" : Math.abs(chg) < 0.5 ? "0%" : `<span class="${chg < 0 ? "good" : "bad"}">${chg < 0 ? "▼" : "▲"} ${Math.abs(chg).toFixed(0)}%</span>`;
     $("kpis").innerHTML = `
       <div class="kpi k1"><div class="lbl">Challenging Behaviors</div><div class="val">${fmt(avgChal)}</div><div class="sub">per class period, weekly average</div></div>
       <div class="kpi k3"><div class="lbl">Change over Range</div><div class="val">${chgHtml}</div><div class="sub">${k ? `first ${k} vs last ${k} weeks` : "not enough weeks"}</div></div>
@@ -161,7 +161,7 @@
       const before = mean(withData.filter((x) => x.w < iv.week).map((x) => x.chal)), after = mean(withData.filter((x) => x.w >= iv.week).map((x) => x.chal));
       const pct = before ? ((after - before) / before) * 100 : null;
       $("intervention").innerHTML = `<div class="intv"><div><strong>Support Started Week of ${md(iv.week)}</strong><div class="muted">${esc(iv.label)}</div></div>
-        <div class="ba"><div><b>${fmt(before)}</b><span>Before</span></div><div><b>${fmt(after)}</b><span>After</span></div><div><b class="${pct <= 0 ? "good" : "bad"}">${pct == null ? "–" : (pct <= 0 ? "▼ " : "▲ ") + Math.abs(pct).toFixed(0) + "%"}</b><span>Change</span></div></div></div>`;
+        <div class="ba"><div><b>${fmt(before)}</b><span>Before</span></div><div><b>${fmt(after)}</b><span>After</span></div><div><b class="${pct == null ? "muted" : pct <= 0 ? "good" : "bad"}">${pct == null ? "–" : (pct <= 0 ? "▼ " : "▲ ") + Math.abs(pct).toFixed(0) + "%"}</b><span>Change</span></div></div></div>`;
     } else $("intervention").innerHTML = "";
 
     trendChart(W, iv);
@@ -173,6 +173,8 @@
     barChart($("by-day"), bd.map((x) => ({ label: x.d, value: x.has ? x.chal : null, tip: x.has ? `<b>${x.d}</b><br>${fmt(x.chal, 2)} challenging per class period<br>${x.n} class periods reported` : `<b>${x.d}</b><br>No data` })), C_CHAL, { label: "Challenging behaviors by day of week", labels: true });
     heatmap(rs, rw);
     periodTable(bp);
+    dayTable(bd);
+    heatTable(rs, rw);
     weekDetail();
     notesLog(rs);
   }
@@ -182,16 +184,17 @@
     const w = VW - m.l - m.r, H = VH - m.t - m.b, n = W.length;
     const max = niceMax(Math.max(0.0001, ...W.filter((x) => x.has).flatMap((x) => [x.chal, x.v[0]])));
     const bw = w / n, gap = Math.max(4, bw * 0.35), y = (v) => m.t + H - (v / max) * H, cx = (i) => m.l + i * bw + bw / 2;
+    const step = bw < 36 ? 2 : 1; // skip every other date label when the bars are narrow
     let s = `<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="Weekly trend">` + axisY(w, H, m, max);
     W.forEach((x, i) => {
       if (x.has) s += `<path d="${barPath(m.l + i * bw + gap / 2, y(x.chal), bw - gap, m.t + H - y(x.chal))}" fill="${C_CHAL}"/>`;
-      s += `<text x="${cx(i)}" y="${VH - 12}" text-anchor="middle">${md(x.w)}</text>`;
+      if (i % step === 0) s += `<text x="${cx(i)}" y="${VH - 12}" text-anchor="middle">${md(x.w)}</text>`;
     });
     // FD line, broken at gaps
     let d = "", pen = false;
     W.forEach((x, i) => { if (x.has) { d += (pen ? "L" : "M") + cx(i) + "," + y(x.v[0]); pen = true; } else pen = false; });
     s += `<path d="${d}" fill="none" stroke="${C_FD}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
-    W.forEach((x, i) => { if (x.has) s += `<circle cx="${cx(i)}" cy="${y(x.v[0])}" r="4.5" fill="${C_FD}" stroke="#fff" stroke-width="2"/>`; });
+    W.forEach((x, i) => { if (x.has) s += `<circle cx="${cx(i)}" cy="${y(x.v[0])}" r="4.5" fill="${C_FD}" stroke="#fffdf8" stroke-width="2"/>`; });
     if (iv) {
       const i = W.findIndex((x) => x.w === iv.week);
       if (i > 0) { const xx = m.l + i * bw; s += `<line x1="${xx}" x2="${xx}" y1="${m.t - 6}" y2="${m.t + H}" stroke="#27524a" stroke-width="2" stroke-dasharray="5 4"/><text x="${xx + 6}" y="${m.t + 4}" style="fill:#27524a;font-weight:800">Support starts</text>`; }
@@ -202,11 +205,11 @@
     });
     s += `<line x1="${m.l}" x2="${m.l + w}" y1="${m.t + H}" y2="${m.t + H}" stroke="#cfc3b3"/></svg>`;
     el.innerHTML = s; bindTips(el);
-    $("trend-legend").innerHTML = `<span><i style="background:${C_CHAL}"></i>Challenging Behaviors</span><span><i class="line" style="background:${C_FD}"></i>Followed Directions</span>${iv ? '<span><i class="dash"></i>Support Started</span>' : ""}<span class="muted" style="font-weight:600">Average per class period</span>`;
+    $("trend-legend").innerHTML = `<span><i style="background:${C_CHAL}"></i>Challenging Behaviors</span><span><i class="line" style="background:${C_FD}"></i>Followed Directions</span>${iv ? '<span><i class="dash"></i>Support Started</span>' : ""}<span class="muted" style="font-weight:600">Average per Class Period</span>`;
   }
 
   function weeklyTable(W) {
-    let h = `<table class="tbl"><thead><tr><th>Week of</th>${B.map((b) => `<th>${b.name}</th>`).join("")}<th>Total Challenging</th><th>Absences</th><th>Periods</th></tr></thead><tbody>`;
+    let h = `<table class="tbl"><thead><tr><th scope="col">Week of</th>${B.map((b) => `<th scope="col">${b.name}</th>`).join("")}<th scope="col">Total Challenging</th><th scope="col">Absences</th><th scope="col">Periods</th></tr></thead><tbody>`;
     W.forEach((x) => { h += `<tr><td>${md(x.w)}</td>${B.map((_, i) => `<td>${x.has ? fmt(x.v[i], 2) : ""}</td>`).join("")}<td><b>${x.has ? fmt(x.chal, 2) : ""}</b></td><td>${x.abs}</td><td>${x.periods}</td></tr>`; });
     const D = W.filter((x) => x.has);
     h += `</tbody><tfoot><tr><td>Average</td>${B.map((_, i) => `<td>${fmt(mean(D.map((x) => x.v[i])), 2)}</td>`).join("")}<td>${fmt(mean(D.map((x) => x.chal)), 2)}</td><td></td><td></td></tr></tfoot></table>`;
@@ -255,9 +258,22 @@
   }
 
   function periodTable(bp) {
-    let h = `<table class="tbl"><thead><tr><th>Period</th>${B.map((b) => `<th>${b.name}</th>`).join("")}<th>Total Challenging</th><th>Days</th></tr></thead><tbody>`;
+    let h = `<table class="tbl"><thead><tr><th scope="col">Period</th>${B.map((b) => `<th scope="col">${b.name}</th>`).join("")}<th scope="col">Total Challenging</th><th scope="col">Days</th></tr></thead><tbody>`;
     bp.forEach((x) => { h += `<tr><td>${x.p}</td>${B.map((_, i) => `<td>${fmt(x.v[i], 2)}</td>`).join("")}<td><b>${fmt(x.chal, 2)}</b></td><td>${x.n}</td></tr>`; });
     $("period-table").innerHTML = h + "</tbody></table>";
+  }
+
+  function dayTable(bd) {
+    let h = `<table class="tbl"><thead><tr><th scope="col">Day</th><th scope="col">Challenging per Class Period</th><th scope="col">Class Periods Reported</th></tr></thead><tbody>`;
+    bd.forEach((x) => { h += `<tr><td>${x.d}</td><td>${x.has ? fmt(x.chal, 2) : ""}</td><td>${x.has ? x.n : 0}</td></tr>`; });
+    $("day-table").innerHTML = h + "</tbody></table>";
+  }
+
+  function heatTable(rs, rw) {
+    const ps = PERIODS.filter((p) => rs.some((r) => r.p === p));
+    let h = `<table class="tbl"><thead><tr><th scope="col">Period</th>${rw.map((w) => `<th scope="col">${md(w)}</th>`).join("")}</tr></thead><tbody>`;
+    ps.forEach((p) => { h += `<tr><td>${p}</td>${rw.map((w) => { const v = cell(rs, p, w); return `<td>${v == null ? "" : fmt(v, 2)}</td>`; }).join("")}</tr>`; });
+    $("heat-table").innerHTML = h + "</tbody></table>";
   }
 
   function weekDetail() {
@@ -266,7 +282,7 @@
     barChart($("week-behavior"), B.map((b, i) => ({ label: b.k, value: tot[i], tip: `<b>${b.name}</b><br>${tot[i]} total this week` })), C_CHAL, { label: "Totals by behavior", labels: true, h: 230, dec: 0 });
     // color FD bar green
     const first = $("week-behavior").querySelector("path"); if (first) first.setAttribute("fill", C_FD);
-    let h = `<table class="tbl"><thead><tr><th>Day</th>${B.map((b) => `<th title="${b.name}">${b.k}</th>`).join("")}</tr></thead><tbody>`;
+    let h = `<table class="tbl"><thead><tr><th scope="col">Day</th>${B.map((b) => `<th scope="col" title="${b.name}">${b.k}</th>`).join("")}</tr></thead><tbody>`;
     DAYS.forEach((d) => { const dr = wr.filter((r) => r.d === d); h += `<tr><td>${d}</td>${B.map((_, i) => `<td>${dr.length ? dr.reduce((s, r) => s + val(r, i), 0) : '<span class="muted">–</span>'}</td>`).join("")}</tr>`; });
     const wt = wr.filter((r) => r.d === "Week total");
     if (wt.length) h += `<tr><td>Week Total Rows</td>${B.map((_, i) => `<td>${wt.reduce((s, r) => s + val(r, i), 0)}</td>`).join("")}</tr>`;
@@ -283,14 +299,14 @@
 
   function rawTable() {
     const rs = rows.slice().sort((a, b) => (a.w + a.s + a.p).localeCompare(b.w + b.s + b.p));
-    let h = `<table class="tbl"><thead><tr><th>Week of</th><th>Day</th><th>Student</th><th>Period</th>${B.map((b) => `<th title="${b.name}">${b.k}</th>`).join("")}<th>Absent</th><th style="text-align:left">Notes</th></tr></thead><tbody>`;
+    let h = `<table class="tbl"><thead><tr><th scope="col">Week of</th><th scope="col">Day</th><th scope="col">Student</th><th scope="col">Period</th>${B.map((b) => `<th scope="col" title="${b.name}">${b.k}</th>`).join("")}<th scope="col">Absent</th><th scope="col" style="text-align:left">Notes</th></tr></thead><tbody>`;
     rs.forEach((r) => { h += `<tr><td>${md(r.w)}</td><td>${esc(r.d)}</td><td>${esc(r.s)}</td><td>${r.p}</td>${r.c.map((v) => `<td>${v ?? ""}</td>`).join("")}<td>${r.a ? "A" : ""}</td><td class="note">${esc(r.n)}</td></tr>`; });
     $("raw-table").innerHTML = h + "</tbody></table>";
   }
 
   // ---------- controls ----------
   function fillSelects() {
-    const students = ["All students", ...[...new Set(rows.map((r) => r.s))]];
+    const students = ["All Students", ...[...new Set(rows.map((r) => r.s))]];
     $("f-student").innerHTML = students.map((s) => `<option${s === state.student ? " selected" : ""}>${esc(s)}</option>`).join("");
     const opt = (sel) => weeks.map((w) => `<option value="${w}"${w === sel ? " selected" : ""}>Week of ${md(w)}</option>`).join("");
     $("f-from").innerHTML = opt(state.from); $("f-to").innerHTML = opt(state.to); $("f-week").innerHTML = opt(state.week);
@@ -320,6 +336,8 @@
       refreshWeeks(); if (keepTo) state.to = weeks[weeks.length - 1];
       fillSelects(); rawTable(); render();
       e.target.querySelector('[name="n"]').value = "";
+      const added = rows[rows.length - 1];
+      $("entry-status").textContent = `Entry added for ${added.s}, period ${added.p}, week of ${md(added.w)}.`;
     };
     $("defs").innerHTML = T.defs.map(([k, d]) => {
       const code = k.split(" – ")[0], b = B.find((x) => x.k === code);
