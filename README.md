@@ -18,6 +18,7 @@ The site is plain HTML, CSS, and JavaScript. There is no build step. GitHub Page
 | IEP Meeting Presentation | `lessons/iep-meeting-slides/` |
 | Behavior Tracker | `tools/behavior-tracker/` |
 | Eastside Rental Map | `projects/eastside-rental-map/` |
+| Master Scheduling (external demo) | [Master-Scheduling-Static](https://dougrakel.github.io/Master-Scheduling-Static/) |
 | Not Found | `404.html` |
 
 ## Folder Structure
