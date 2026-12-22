@@ -210,8 +210,10 @@ def res_sections(src):
 
 # ---------- Unit 7.3 ----------
 U="Portfolio Sample - Unit 7.3 Lesson 3"
+# Symptoms Are Clues is also a hand-kept page, in lessons/symptoms-are-clues/.
+SYMPTOMS='''    <section class="container lesson-section"><h2>Interactive Lesson</h2><p class="section-sub">An online lesson from the start of the same unit at four reading levels.</p><ul class="file-list"><li class="file-row"><span class="file-type file-web">Web</span><span class="file-name">Symptoms Are Clues</span><a class="btn btn-small btn-outline" href="../symptoms-are-clues/" aria-label="Open Symptoms Are Clues">Open</a></li></ul></section>'''
 def unit_sections(src):
-    secs=[{"title":"Start Here","groups":[("",[(f"{U}/Showcase - One Day at Four Reading Levels.pdf","Showcase: One Day at Four Reading Levels")])]}]
+    secs=[{"title":"Start Here","groups":[("",[(f"{U}/Showcase - One Day at Four Reading Levels.pdf","Showcase: One Day at Four Reading Levels")])]},{"html":SYMPTOMS}]
     levels=["Level 1","Level 3","Level 5","Level 7"]
     for d in ls(os.path.join(src,U)):
         p=os.path.join(src,U,d)

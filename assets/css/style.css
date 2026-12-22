@@ -130,6 +130,19 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 .chip.active { background: var(--accent); border-color: var(--accent-ink); color: var(--accent-ink); }
 .card.hidden { display: none; }
 
+/* Lesson groups. Subgrid lines up the parts of cards in the same row. */
+.lesson-group + .lesson-group { margin-top: 40px; }
+.lesson-group:not(:has(.card:not(.hidden))) { display: none; }
+.lesson-group:not(:has(.card:not(.hidden))) + .lesson-group { margin-top: 0; }
+.group-heading { font-size: 1.3rem; font-weight: 800; margin-bottom: 16px; }
+.lesson-group .card h4 { font-size: 1.15rem; line-height: 1.2; margin-bottom: 0.5em; }
+@supports (grid-template-rows: subgrid) {
+  .lesson-group .card { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; }
+  .lesson-group .card.hidden { display: none; }
+  .lesson-group .card .tags { align-content: start; }
+  .lesson-group .card-actions { align-items: end; }
+}
+
 .site-footer { padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
 
 @media (max-width: 640px) {
