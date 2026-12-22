@@ -216,7 +216,7 @@
   }
   $('list').addEventListener('click', e => { const row = e.target.closest('.row'); if (row) { map.closePopup(); opener = row; select(row.dataset.key, true); } });
   if (window.ResizeObserver) new ResizeObserver(() => map.invalidateSize()).observe($('map'));
-  $('summary').textContent = n(l => l.active) + ' homes listed on ' + Object.keys(D.site_names).length + ' sites · demo data';
+  $('summary').textContent = n(l => l.active) + ' homes listed on ' + Object.keys(D.site_names).length + ' sites · static demo, made-up listings';
   render(true);
 })();
 </script>
