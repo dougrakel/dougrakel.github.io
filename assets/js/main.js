@@ -16,7 +16,7 @@ chips.forEach((chip) => {
   });
 });
 
-// Section tabs: Lessons, Projects, About. Without JS all sections stay visible.
+// Section tabs: Lessons, Training, Projects, About. Without JS all sections stay visible.
 const tabsBar = document.querySelector(".tabs-bar");
 if (tabsBar) {
   const tabs = [...tabsBar.querySelectorAll('[role="tab"]')];
@@ -61,7 +61,7 @@ if (tabsBar) {
     });
   });
 
-  // Links to #lessons, #projects, or #about open that tab and scroll to the tabs.
+  // Links to #lessons, #training, #projects, or #about open that tab and scroll to the tabs.
   document.querySelectorAll('a[href^="#"]').forEach((a) => {
     const i = panels.findIndex((p) => a.getAttribute("href") === "#" + p.id);
     if (i < 0) return;
