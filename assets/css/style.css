@@ -88,6 +88,8 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 .section-alt { background: var(--bg-alt); }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+.grid-wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.grid-wide .card-thumb { height: 220px; }
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -132,8 +134,9 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 
 @media (max-width: 640px) {
   .nav { height: auto; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; gap: 6px; }
-  .nav-links { gap: 14px; flex-wrap: wrap; font-size: 0.9rem; }
-  .nav-links .btn-small { padding: 5px 12px; font-size: 0.82rem; }
+  .nav-links { gap: 6px 8px; flex-wrap: wrap; font-size: 0.86rem; }
+  .nav-links a:not(.btn) { padding: 10px 2px; }
+  .nav-links .btn-small { padding: 5px 10px; font-size: 0.82rem; }
   .hero { padding-top: 48px; }
   .section { padding: 52px 0; }
   .preview-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -361,9 +364,13 @@ h2::after { content: ""; display: block; width: 56px; height: 6px; margin-top: 1
 .tabs [role="tab"]:hover { background: var(--accent-soft); color: var(--accent-ink); }
 .tabs [role="tab"][aria-selected="true"] { background: var(--accent); color: var(--accent-ink); box-shadow: inset 0 -3px 0 var(--sage-ring); }
 .has-tabs .hero { padding-bottom: 36px; }
-.has-tabs #lessons, .has-tabs #projects, .has-tabs #about { padding-top: 48px; }
+.has-tabs #lessons, .has-tabs #training, .has-tabs #projects, .has-tabs #about { padding-top: 48px; }
 @media (max-width: 600px) {
   .tabs { flex-wrap: nowrap; width: 100%; gap: 4px; }
-  .tabs [role="tab"] { flex: 1 1 0; padding: 9px 8px; font-size: 0.92rem; }
+  .tabs [role="tab"] { flex: 1 1 auto; padding: 9px 6px; font-size: 0.9rem; white-space: nowrap; }
   .tab-extra { display: none; }
+}
+@media (max-width: 380px) {
+  .nav.container { padding-left: 16px; padding-right: 16px; }
+  .nav-links { column-gap: 5px; }
 }

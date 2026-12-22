@@ -1,6 +1,6 @@
 # Doug Rakel – Portfolio
 
-Source for [dougrakel.github.io](https://dougrakel.github.io/): lessons, special education documents, and projects by Doug Rakel.
+Source for [dougrakel.github.io](https://dougrakel.github.io/): lessons, special education documents, training modules, and projects by Doug Rakel.
 
 The site is plain HTML, CSS, and JavaScript. There is no build step. GitHub Pages serves the `main` branch as is.
 
@@ -17,6 +17,8 @@ The site is plain HTML, CSS, and JavaScript. There is no build step. GitHub Page
 | Present Levels and Annual Goals | `lessons/present-levels/` |
 | Behavior Intervention Plan | `lessons/behavior-plan/` |
 | IEP Meeting Presentation | `lessons/iep-meeting-slides/` |
+| Writing Measurable IEP Goals (training) | `training/iep-goals/` |
+| Washington Special Education Deadlines (training) | `training/special-education-deadlines/` |
 | Behavior Tracker | `tools/behavior-tracker/` |
 | Eastside Rental Map | `projects/eastside-rental-map/` |
 | Master Scheduling (external demo) | [Master-Scheduling-Static](https://dougrakel.github.io/Master-Scheduling-Static/) |
@@ -32,6 +34,7 @@ assets/
   thumbnails/   Card images for the home page
   docs/         Resume
 lessons/        One folder per sample, each with its page and files
+training/       Self-paced training modules, one self-contained page each
 projects/       Project demos
 tools/          Interactive tools
 scripts/        Python scripts that generate some pages and data
@@ -73,6 +76,8 @@ All students, schools, scores, and dates in the special education samples are fi
 - Molecule image from [OpenSciEd](https://openscied.org/), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - World Cup final photo by Bryan Berlin, from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Enzo_Fernandez_Emiliano_Martinez_Argentina_v_Spain_19_July_2026-174.jpg), resized, used under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - [Andika](https://fonts.google.com/specimen/Andika) and [Rubik](https://fonts.google.com/specimen/Rubik) fonts, embedded in the World Cup lesson
+- [Schibsted Grotesk](https://fonts.google.com/specimen/Schibsted+Grotesk) font, embedded in the IEP goals module
+- [Figtree](https://fonts.google.com/specimen/Figtree) font, served by Google Fonts to the deadlines module
 - [Nunito](https://fonts.google.com/specimen/Nunito) font, served by Google Fonts
 
 ## License
