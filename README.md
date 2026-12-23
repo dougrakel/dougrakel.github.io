@@ -35,7 +35,7 @@ assets/
   thumbnails/   Card images for the home page
   docs/         Resume
 lessons/        One folder per sample, each with its page and files
-training/       Self-paced training modules, one self-contained page each
+training/       Self-paced training modules, each with its page and videos
 projects/       Project demos
 tools/          Interactive tools
 scripts/        Python scripts that generate some pages and data
