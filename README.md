@@ -13,7 +13,7 @@ The site is plain HTML, CSS, and JavaScript. There is no build step. GitHub Page
 | Early Literacy & Numeracy Worksheets | `lessons/early-literacy-numeracy/` |
 | ELA Resource Class | `lessons/ela-resource-class/` |
 | World Cup Interactive Reading | `lessons/world-cup-reading/` |
-| Symptoms Are Clues | `lessons/symptoms-are-clues/` |
+| Body Systems Work Together | `lessons/body-systems-work-together/` |
 | Leveled Readings for OpenSciEd Unit 7.3 | `lessons/science-unit-7-3/` |
 | Present Levels and Annual Goals | `lessons/present-levels/` |
 | Behavior Intervention Plan | `lessons/behavior-plan/` |
@@ -75,7 +75,7 @@ All students, schools, scores, and dates in the special education samples are fi
 - [Leaflet](https://leafletjs.com/) and [Leaflet.markercluster](https://github.com/Leaflet/Leaflet.markercluster), included in `projects/eastside-rental-map/vendor/` with their licenses
 - Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
 - Molecule image from [OpenSciEd](https://openscied.org/), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-- Symptoms Are Clues lesson adapted from [OpenSciEd](https://openscied.org/) Unit 7.3, Lesson 1, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) and [Health Icons](https://healthicons.org/) pictures (MIT License), embedded Andika and Rubik fonts, and a linked [Crash Course video](https://www.youtube.com/watch?v=toEnT4C2uNI)
+- Body Systems Work Together lesson adapted from [OpenSciEd](https://openscied.org/) Unit 7.3, Lesson 1, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) and [Health Icons](https://healthicons.org/) pictures (MIT License), embedded Andika and Rubik fonts, a [SciShow Kids video](https://www.youtube.com/watch?v=tF9-jLZNM10) played from YouTube, and a [starting block photo](https://commons.wikimedia.org/wiki/File:Competition_swimming_pool_block.jpg) by Rufino Uribe, resized, used under [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
 - World Cup final photo by Bryan Berlin, from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Enzo_Fernandez_Emiliano_Martinez_Argentina_v_Spain_19_July_2026-174.jpg), resized, used under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - [Andika](https://fonts.google.com/specimen/Andika) and [Rubik](https://fonts.google.com/specimen/Rubik) fonts, embedded in the World Cup lesson
 - [Schibsted Grotesk](https://fonts.google.com/specimen/Schibsted+Grotesk) font, embedded in the IEP goals module
