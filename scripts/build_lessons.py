@@ -178,8 +178,8 @@ def res_heading(d):
     m=re.match(r"Stand-alone passage - (.*)",d)
     if m: return "Stand-Alone Passage", "A 6th grade nonfiction holiday article with questions and a cloze passage"
     return tc(d), ""
-# The World Cup lesson is a hand-kept page in lessons/world-cup-reading/, so it is linked rather than built.
-INTERACTIVE='''    <section class="container lesson-section"><h2>Interactive Reading</h2><p class="section-sub">An online lesson about the 2026 World Cup final at three reading levels.</p><ul class="file-list"><li class="file-row"><span class="file-type file-web">Web</span><span class="file-name">The Header That Won It All</span><a class="btn btn-small btn-outline" href="../world-cup-reading/" aria-label="Open The Header That Won It All">Open</a></li></ul></section>'''
+# The Amazing Places week is a hand-kept set of pages in lessons/amazing-places-reading/, so it is linked rather than built.
+INTERACTIVE='''    <section class="container lesson-section"><h2>Interactive Reading</h2><p class="section-sub">A week of online lessons about five amazing places at four reading levels.</p><ul class="file-list"><li class="file-row"><span class="file-type file-web">Web</span><span class="file-name">Amazing Places</span><a class="btn btn-small btn-outline" href="../amazing-places-reading/" aria-label="Open Amazing Places">Open</a></li></ul></section>'''
 def res_sections(src):
     q1="1 Quarter 1 - Week 3 Monday (short i, simile, main idea)"
     start=[(f"{R}/{q1}/Q1 W03 D1 Mon Level {l}.pdf",res_label(f"Q1 W03 D1 Mon Level {l}.pdf")) for l in "046"]+[(f"{R}/{q1}/Q1 W03 D1 Mon Teacher Guide.pdf","Teacher Guide")]
