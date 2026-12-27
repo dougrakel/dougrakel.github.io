@@ -378,13 +378,24 @@ h2::after { content: ""; display: block; width: 56px; height: 6px; margin-top: 1
 .tabs [role="tab"]:hover { background: var(--accent-soft); color: var(--accent-ink); }
 .tabs [role="tab"][aria-selected="true"] { background: var(--accent); color: var(--accent-ink); box-shadow: inset 0 -3px 0 var(--sage-ring); }
 .has-tabs .hero { padding-bottom: 36px; }
-.has-tabs #lessons, .has-tabs #training, .has-tabs #projects, .has-tabs #about { padding-top: 48px; }
+.has-tabs #lessons, .has-tabs #training, .has-tabs #projects, .has-tabs #data, .has-tabs #about { padding-top: 48px; }
+@media (max-width: 860px) {
+  .tab-extra { display: none; }
+}
+@media (max-width: 640px) {
+  /* Keep the home page header to two rows: the button sits beside the name. */
+  .has-tabs .nav { position: relative; }
+  .has-tabs .nav-links .btn-small { position: absolute; top: 12px; right: 24px; }
+}
 @media (max-width: 600px) {
   .tabs { flex-wrap: nowrap; width: 100%; gap: 4px; }
   .tabs [role="tab"] { flex: 1 1 auto; padding: 9px 6px; font-size: 0.9rem; white-space: nowrap; }
-  .tab-extra { display: none; }
 }
 @media (max-width: 380px) {
   .nav.container { padding-left: 16px; padding-right: 16px; }
   .nav-links { column-gap: 5px; }
+  .has-tabs .nav-links .btn-small { right: 16px; }
+  .tabs-bar { padding-left: 12px; padding-right: 12px; }
+  .tabs { gap: 0; padding: 5px; }
+  .tabs [role="tab"] { padding: 9px 4px; font-size: 0.84rem; }
 }

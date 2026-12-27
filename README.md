@@ -1,6 +1,6 @@
 # Doug Rakel – Portfolio
 
-Source for [dougrakel.github.io](https://dougrakel.github.io/): lessons, special education documents, training modules, and projects by Doug Rakel.
+Source for [dougrakel.github.io](https://dougrakel.github.io/): lessons, special education documents, training modules, projects, and data science work by Doug Rakel.
 
 The site is plain HTML, CSS, and JavaScript. There is no build step. GitHub Pages serves the `main` branch as is.
 
@@ -22,6 +22,7 @@ The site is plain HTML, CSS, and JavaScript. There is no build step. GitHub Page
 | Washington Special Education Deadlines (training) | `training/special-education-deadlines/` |
 | Behavior Tracker | `tools/behavior-tracker/` |
 | Eastside Rental Map | `projects/eastside-rental-map/` |
+| Chatbot Misuse Detector (write-up and dashboard) | `projects/misuse-detector/` |
 | Master Scheduling (external demo) | [Master-Scheduling-Static](https://dougrakel.github.io/Master-Scheduling-Static/) |
 | Not Found | `404.html` |
 
@@ -68,11 +69,12 @@ Edits made directly to a generated page are lost when its script runs again.
 
 ## Sample Data
 
-All students, schools, scores, and dates in the special education samples are fictional. The behavior tracker and the rental map use made-up data.
+All students, schools, scores, and dates in the special education samples are fictional. The behavior tracker and the rental map use made-up data. The misuse detector dashboard summarizes real messages from a public dataset, without quoting them. Its users and dates are made up.
 
 ## Credits
 
 - [Leaflet](https://leafletjs.com/) and [Leaflet.markercluster](https://github.com/Leaflet/Leaflet.markercluster), included in `projects/eastside-rental-map/vendor/` with their licenses
+- Message summaries and test results in `projects/misuse-detector/` from [ToxicChat](https://huggingface.co/datasets/lmsys/toxic-chat) version 0124 by Lin et al. (2023), used under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) for non-commercial use only
 - Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
 - Molecule image from [OpenSciEd](https://openscied.org/), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Body Systems Work Together lesson adapted from [OpenSciEd](https://openscied.org/) Unit 7.3, Lesson 1, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) and [Health Icons](https://healthicons.org/) pictures (MIT License), embedded Andika and Rubik fonts, a [SciShow Kids video](https://www.youtube.com/watch?v=tF9-jLZNM10) played from YouTube, and a [starting block photo](https://commons.wikimedia.org/wiki/File:Competition_swimming_pool_block.jpg) by Rufino Uribe, resized, used under [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)

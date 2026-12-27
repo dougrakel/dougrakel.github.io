@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" width="720" height="405">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3ebee"/>
+      <stop offset="1" stop-color="#e9dae1"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="405" fill="url(#bg)"/>
+  <g transform="translate(360 202) scale(0.84) translate(-387 -218)">
+  <!-- chat messages: two that pass and one that is flagged -->
+  <g stroke="#4b3b31" stroke-width="8" stroke-linejoin="round">
+    <path d="M152 54 H 418 Q 440 54 440 76 V 112 Q 440 134 418 134 H 190 L 160 158 V 134 H 152 Q 130 134 130 112 V 76 Q 130 54 152 54 Z" fill="#fffdf8"/>
+    <path d="M232 166 H 498 Q 520 166 520 188 V 224 Q 520 246 498 246 H 490 V 270 L 460 246 H 232 Q 210 246 210 224 V 188 Q 210 166 232 166 Z" fill="#edc3a8"/>
+    <path d="M152 278 H 418 Q 440 278 440 300 V 336 Q 440 358 418 358 H 190 L 160 382 V 358 H 152 Q 130 358 130 336 V 300 Q 130 278 152 278 Z" fill="#fffdf8"/>
+  </g>
+  <g stroke-width="10" stroke-linecap="round" fill="none">
+    <path d="M166 84 H 372 M166 106 H 310" stroke="#b9c9a4"/>
+    <path d="M246 196 H 452 M246 218 H 390" stroke="#b0623c"/>
+    <path d="M166 308 H 340 M166 330 H 290" stroke="#b9c9a4"/>
+  </g>
+  <!-- flag on the middle message -->
+  <g stroke="#4b3b31" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M568 134 C 592 120, 614 150, 644 134 V 194 C 614 210, 592 180, 568 194 Z" fill="#d38d68"/>
+    <path d="M568 126 V 270" fill="none"/>
+  </g>
+  </g>
+</svg>
