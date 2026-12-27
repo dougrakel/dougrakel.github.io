@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Amazing Places Interactive Reading | Doug Rakel</title>
+<meta name="description" content="Five interactive middle school reading lessons about amazing places, each at four reading levels, with sample activities and teacher previews.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Amazing Places Interactive Reading | Doug Rakel">
+<meta property="og:description" content="Five interactive middle school reading lessons about amazing places, each at four reading levels, with sample activities and teacher previews.">
+<meta property="og:image" content="https://dougrakel.github.io/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://dougrakel.github.io/lessons/amazing-places-reading/">
+<link rel="canonical" href="https://dougrakel.github.io/lessons/amazing-places-reading/">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Andika;font-weight:400;src:url(fonts/andika.woff2) format('woff2')}
+@font-face{font-family:Andika;font-weight:700;src:url(fonts/andika-bold.woff2) format('woff2')}
+@font-face{font-family:Rubik;font-weight:800;src:url(fonts/rubik.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1f18);--ink:light-dark(#14231b,#eef5ef);--deep:#12402c;--soft:light-dark(#e3f0dc,#1b3529);--link:light-dark(#0f5a38,#a8e0b8);--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Andika,Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Verdana,sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(27px,3.2vw,38px)}h3{font-size:clamp(23px,2.4vw,30px)}
+p{margin:0;max-width:62ch}img{display:block;max-width:100%}a{color:var(--link);font-weight:700}
+header{background:var(--deep);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+header>div{padding:clamp(28px,5vw,72px) max(16px,5vw);display:grid;gap:20px;align-content:center;justify-items:start}
+header img{width:100%;height:100%;min-height:300px;aspect-ratio:3/2;object-fit:cover}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border-radius:10px;background:var(--deep);color:#fff;text-decoration:none}
+header .btn{background:var(--sun);color:#14231b}header small{font-size:15px}
+:root[data-theme=dark] li .btn{background:var(--sun);color:#14231b}
+section{padding:clamp(36px,5vw,72px) max(16px,5vw)}section>div{max-width:1240px;margin:auto;display:grid;gap:24px}
+.soft{background:var(--soft)}.btn:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:4px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 7px #14231b}
+ol.stops{list-style:none;margin:0;padding:0;display:grid;gap:clamp(28px,4vw,52px)}
+.stops li{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.stops li:nth-child(even) img{order:2}.stops img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
+.stops div{display:grid;gap:10px;justify-items:start}.stop{font-weight:700;color:var(--link)}.sub{font-size:20px;line-height:1.3}
+.acts{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:8px}.acts a:last-child{padding:10px 0}
+.lv{display:flex;flex-wrap:wrap;gap:10px}.lv button{font:inherit;font-weight:700;min-height:48px;padding:6px 20px;border:2px solid var(--link);border-radius:10px;background:none;color:var(--ink);cursor:pointer}
+.lv [aria-pressed=true]{background:var(--deep);color:#fff}
+#para{font-size:clamp(19px,2vw,23px);line-height:1.6;max-width:none;min-height:9.6em;background:var(--bg);border-radius:14px;padding:clamp(18px,2.6vw,32px)}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:32px}.shots figure{margin:0;display:grid;gap:12px;align-content:start}
+.shots img{width:100%;aspect-ratio:3/2;object-fit:contain;object-position:top;background:#fff;border-radius:12px;box-shadow:0 0 0 2px #14231b33}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}.how b{display:block;font:800 20px/1.3 Rubik,Verdana,sans-serif}
+details{font-size:15px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}details li{margin:8px 0;overflow-wrap:anywhere}
+footer{background:var(--deep);color:#fff;padding:32px max(16px,5vw)}footer>div{max-width:1240px;margin:auto;display:grid;gap:12px}footer a{color:var(--sun)}
+@media(max-width:760px){header,.stops li,.shots,.how{grid-template-columns:minmax(0,1fr)}header img{order:-1;height:240px;min-height:0;aspect-ratio:auto}.stops li:nth-child(even) img{order:0}#para{min-height:0}}
+#back{display:block;background:#0b2b1d;color:#fff;padding:10px max(16px,5vw)}#back:not(:hover){text-decoration:none}
+</style></head><body>
+<a id="back" href="../../#lessons">← Back to Lessons</a>
+<header><div><h1>Amazing Places: A Week of Interactive Reading</h1><p>Five online lessons take middle school readers from a Washington rain forest to the Great Barrier Reef. Everyone studies the same place each day, at a reading level that fits.</p><a class="btn" href="#stops">See the Five Lessons</a><small>Made by a middle school teacher with help from Claude, an AI assistant.</small></div>
+<img src="img/3-machu-picchu.jpg" alt="The stone city of Machu Picchu on a green ridge, with steep mountains behind it."></header>
+<main>
+<section class="soft"><div><h2>One Paragraph, Four Reading Levels</h2><div class="lv" role="group" aria-label="Reading level"><button type="button" id="lA" aria-pressed="true" data-n="A">Level A</button><button type="button" id="lB" aria-pressed="false" data-n="B">Level B</button><button type="button" id="lC" aria-pressed="false" data-n="C">Level C</button><button type="button" id="lD" aria-pressed="false" data-n="D">Level D</button></div><p id="para" aria-live="polite">Last, old logs help new trees. When a big tree falls, it rots a bit at a time. Seeds land on top of the log. They sprout and grow. This log is called a nurse log. The little trees send roots down to the ground. When the log is gone, the trees stand in a line on their roots, as if on stilts!</p><p id="lab">Level A is the easiest text. This is paragraph 5 of the Hoh Rain Forest passage.</p></div></section>
+<section id="stops"><div><h2>Five Stops, One for Each School Day</h2><ol class="stops">
+<li><img src="img/1-hoh-rain-forest.jpg" alt="A path winds past big trees. Thick green moss covers the trunks and hangs from the branches."><div><p class="stop">Stop 1</p><h3>The Hoh Rain Forest</h3><p class="sub">A Green World</p><p>Students explain how a fallen “nurse log” helps new trees grow, then learn to write questions they can research.</p><p class="acts"><a class="btn" href="lessons/1-hoh-rain-forest.html" aria-label="Try the Lesson: The Hoh Rain Forest">Try the Lesson</a><a href="lessons/1-hoh-rain-forest.html#preview" aria-label="See Every Part at Once: The Hoh Rain Forest">See Every Part at Once</a></p></div></li>
+<li><img src="img/2-grand-canyon.jpg" alt="A blue-green river bends between steep red and brown canyon walls with bands of rock."><div><p class="stop">Stop 2</p><h3>The Grand Canyon</h3><p class="sub">A River’s Work</p><p>Students cut the canyon one layer at a time, then join facts from two sources in one sentence.</p><p class="acts"><a class="btn" href="lessons/2-grand-canyon.html" aria-label="Try the Lesson: The Grand Canyon">Try the Lesson</a><a href="lessons/2-grand-canyon.html#preview" aria-label="See Every Part at Once: The Grand Canyon">See Every Part at Once</a></p></div></li>
+<li><img src="img/3-machu-picchu.jpg" alt="Rows of old stone walls and green steps of grass sit on a high ridge, with a sharp green peak behind them."><div><p class="stop">Stop 3</p><h3>Machu Picchu</h3><p class="sub">A City in the Mountains</p><p>Students find out how the Inca grew food on a steep slope, and use a photo to learn what the text leaves out.</p><p class="acts"><a class="btn" href="lessons/3-machu-picchu.html" aria-label="Try the Lesson: Machu Picchu">Try the Lesson</a><a href="lessons/3-machu-picchu.html#preview" aria-label="See Every Part at Once: Machu Picchu">See Every Part at Once</a></p></div></li>
+<li><img src="img/4-great-barrier-reef.jpg" alt="A dark fish with white stripes and a bright green and orange face swims past lumpy corals."><div><p class="stop">Stop 4</p><h3>The Great Barrier Reef</h3><p class="sub">A City Under the Sea</p><p>Students grow a reef with a slider, then turn an outline into sentences.</p><p class="acts"><a class="btn" href="lessons/4-great-barrier-reef.html" aria-label="Try the Lesson: The Great Barrier Reef">Try the Lesson</a><a href="lessons/4-great-barrier-reef.html#preview" aria-label="See Every Part at Once: The Great Barrier Reef">See Every Part at Once</a></p></div></li>
+<li><img src="img/5-san-juan-islands.jpg" alt="A long white and green ferry with rows of windows crosses calm gray water in front of a dark line of trees."><div><p class="stop">Stop 5</p><h3>The San Juan Islands</h3><p class="sub">Close to Home</p><p>Students follow a storm to see why the islands stay dry, then practice giving a classmate useful notes.</p><p class="acts"><a class="btn" href="lessons/5-san-juan-islands.html" aria-label="Try the Lesson: The San Juan Islands">Try the Lesson</a><a href="lessons/5-san-juan-islands.html#preview" aria-label="See Every Part at Once: The San Juan Islands">See Every Part at Once</a></p></div></li>
+</ol></div></section>
+<section class="soft"><div><h2>Activities That Make the Reading Visible</h2><div class="shots">
+<figure><img src="img/activity-log.png" alt="Students put the steps of a nurse log in order while a picture of the log changes."><figcaption>Put the life of a nurse log in order. The picture changes with each step.</figcaption></figure>
+<figure><img src="img/activity-hill.png" alt="A hillside with flat terraces in the rain, with a question about the problem the Inca solved."><figcaption>Test a steep hill and a terraced one in the rain, then name the problem the Inca solved.</figcaption></figure>
+<figure><img src="img/activity-grow.png" alt="A slider grows a coral reef from single polyps."><figcaption>Use a slider to build a reef out of tiny polyps, and stop it where the text says to.</figcaption></figure>
+<figure><img src="img/activity-two.png" alt="Students pick one fact from a passage and one from a story to answer a question."><figcaption>Choose one fact from each of two sources to answer a question.</figcaption></figure>
+</div></div></section>
+<section><div><h2>How Each Lesson Works</h2><div class="how">
+<p><b>Watch and Preview</b>A short video and four picture words build background for the passage.</p>
+<p><b>Read or Listen</b>The computer can read the text aloud. “Bigger text” makes every part larger.</p>
+<p><b>Prove It</b>Many questions ask students to click the sentence that proves the answer.</p>
+<p><b>Try Again</b>A wrong answer gets a hint and a second try before the lesson shows the answer.</p>
+<p><b>Write</b>Students answer a question in their own words, with sentence starters at the easier levels.</p>
+<p><b>Score Card</b>It shows what was right on the first try and what to practice next.</p>
+</div><p>A few activities mention a short story that the class reads together first. The lessons work without it.</p></div></section>
+</main>
+<footer><div><p>Lessons work best in Chrome on a laptop. Nothing a visitor types is sent anywhere.</p><details><summary>Photo and Font Credits</summary><ul>
+<li>Kgrr. “Forks WA Hoh National Forest Trail.” <i>Wikimedia Commons</i>, <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Forks_WA_Hoh_National_Forest_Trail.JPG">commons.wikimedia.org/wiki/File:Forks_WA_Hoh_National_Forest_Trail.JPG</a>. Licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Resized.</li>
+<li>Durán Ortiz, Mario Roberto. “Desert View Watchtower Grand Canyon 09 2017 5422.” <i>Wikimedia Commons</i>, <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Desert_View_Watchtower_Grand_Canyon_09_2017_5422.jpg">commons.wikimedia.org/wiki/File:Desert_View_Watchtower_Grand_Canyon_09_2017_5422.jpg</a>. Licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Resized.</li>
+<li>Castro Ruso, Jorge. “Machu Picchu Panorama 2025.” <i>Wikimedia Commons</i>, <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Machu_Picchu_Panorama_2025.jpg">commons.wikimedia.org/wiki/File:Machu_Picchu_Panorama_2025.jpg</a>. Licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>. Resized.</li>
+<li>Evans, Steve. “Great Barrier Reef 005 (5389541898).” <i>Wikimedia Commons</i>, <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Great_Barrier_Reef_005_(5389541898).jpg">commons.wikimedia.org/wiki/File:Great_Barrier_Reef_005_(5389541898).jpg</a>. Licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Resized.</li>
+<li>Mabel, Joe. “MV Yakima near Friday Harbor 01 (20455225612).” <i>Wikimedia Commons</i>, <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:MV_Yakima_near_Friday_Harbor_01_(20455225612).jpg">commons.wikimedia.org/wiki/File:MV_Yakima_near_Friday_Harbor_01_(20455225612).jpg</a>. Licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Cropped. Resized.</li>
+<li>Fonts: Andika and Rubik, SIL Open Font License. Pictures in the activities use Fluent Emoji by Microsoft, MIT License.</li></ul></details></div></footer>
+<script>
+{
+const text={"A": "Last, old logs help new trees. When a big tree falls, it rots a bit at a time. Seeds land on top of the log. They sprout and grow. This log is called a nurse log. The little trees send roots down to the ground. When the log is gone, the trees stand in a line on their roots, as if on stilts!", "B": "Fourth, old logs help new trees. When a giant tree falls, it rots very slowly. Seeds land on the log and sprout, or start to grow. They sprout there because the forest floor is full of plants. This kind of log is called a nurse log. Over many years, the young trees send their roots down to the ground. At last, the log rots away. The trees are left in a row, and their roots look like stilts.", "C": "Fourth, fallen trees help new trees grow. When a giant tree falls, it rots very slowly. Seeds land on the log and sprout there, because the forest floor is crowded with plants. A log like this is called a nurse log. Over many years, the young trees send their roots down to the ground. When the log finally rots away, the trees are left standing in a row on roots that look like stilts.", "D": "Fourth, fallen giants help new trees get started. When a huge tree crashes down, it decays very slowly. Because the forest floor is so crowded with plants, many seeds sprout on the log instead, which earns it the name nurse log. Over many years, the young trees push their roots down into the soil. When the log finally rots away, a row of trees remains, balanced on roots that resemble stilts."},label={"A": "the easiest text", "B": "about second grade", "C": "about fourth grade", "D": "about sixth grade"};
+document.querySelector('.lv').addEventListener('click',e=>{const n=e.target.dataset.n;if(!n)return;
+ document.querySelectorAll('.lv button').forEach(b=>b.setAttribute('aria-pressed',b===e.target));
+ document.getElementById('para').textContent=text[n];
+ document.getElementById('lab').textContent=`Level ${n} is ${label[n]}. This is paragraph 5 of the Hoh Rain Forest passage.`});
+}
+</script></body></html>
