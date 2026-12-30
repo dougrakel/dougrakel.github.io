@@ -69,7 +69,7 @@ if (tabsBar) {
       e.preventDefault();
       select(i);
       history.pushState(null, "", "#" + panels[i].id);
-      tabsBar.scrollIntoView({ behavior: "smooth", block: "start" });
+      tabsBar.scrollIntoView({ block: "start" });
     });
   });
 
