@@ -81,7 +81,7 @@ PAGE = """<!DOCTYPE html>
   <a class="skip-link" href="#main">Skip to Main Content</a>
   <header class="site-header">
     <nav class="nav container" aria-label="Site">
-      <a class="brand" href="../../">Doug Rakel</a>
+      <a class="brand" href="../../"><img src="../../assets/img/rainier.svg" alt="" width="75" height="42">Doug Rakel</a>
       <div class="nav-links">
         <a href="../../#lessons">Lessons</a>
         <a href="../../#projects">Projects</a>
