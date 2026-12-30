@@ -5,8 +5,6 @@ Writes to assets/img/:
   scene-phone.svg  The same scene composed for narrow screens
   treeline.svg     Repeating evergreen ridge above the footer
   ridge.svg        Small peaks under section headings
-  rainier.svg      The scene's mountain, simplified, beside the name in the navigation bar
-  favicon.svg      The same mountain on a square tile for the browser tab
 
 The sky is transparent, so the page's own gradient shows through.
 Run from the repository root: python3 scripts/build_scene.py
@@ -33,10 +31,10 @@ def lerp(a, b, t):
     return a + (b - a) * t
 
 
-def mountain(cx, base, s=1.0, cols=10):
+def mountain(cx, base, s=1.0):
     """Ridges run down from the crest. Left faces catch the light, right faces are in shade."""
     rng = random.Random(11)
-    # even columns are valleys, odd columns are ridges
+    cols = 10  # even columns are valleys, odd columns are ridges
     # (left x, right x, y) of each row, relative to the center and base
     rows = [(-78, 74, -430), (-205, 190, -322), (-352, 338, -196), (-600, 590, 0)]
     crest = [14, 4, 0, -5, -3, 1, 4, 0, -2, 5, 16]
@@ -48,7 +46,7 @@ def mountain(cx, base, s=1.0, cols=10):
             x = lerp(left, right, k / cols)
             dy = 0
             if r == 0:
-                dy = crest[round(k * 10 / cols)]
+                dy = crest[k]
             elif not edge:
                 x += rng.uniform(-9, 9) * r
                 if r == 1:
@@ -245,32 +243,7 @@ def ridge():
     return svg(64, 14, "".join(b))
 
 
-
-def small_mountain(w, h, sky=""):
-    """Fewer, larger facets than the scene, so it stays clear at navigation bar size."""
-    cx, base = w / 2, h - 90
-    far = [(0, base - 40), (w * .3, base - 4), (w * .62, base - 14), (w, base - 58)]
-    shore = [(0, h - 62), (w * .35, h - 40), (w * .7, h - 74), (w, h - 92)]
-    b = [sky, mountain(cx, base, 1.0, cols=6), hill(far, h, NEAR), hill(shore, h, SHORE)]
-    b += [tree(cx + dx, h - 34, t) for dx, t in [(-370, 210), (300, 190), (400, 270)]]
-    return "".join(b)
-
-
-def rainier():
-    return svg(1000, 560, small_mountain(1000, 560))
-
-
-def favicon():
-    sky = ('<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b9c0e6"/><stop offset=".5" '
-           'stop-color="#e4c9e0"/><stop offset=".85" stop-color="#f9d9cb"/></linearGradient><clipPath id="c">'
-           '<rect width="760" height="760" rx="150"/></clipPath></defs>')
-    body = ('<g clip-path="url(#c)"><rect width="760" height="760" fill="url(#s)"/>'
-            '<g transform="translate(-120 130)">' + small_mountain(1000, 630) + '</g></g>')
-    return svg(760, 760, sky + body)
-
-
 if __name__ == "__main__":
-    for name, make in {"scene": wide, "scene-phone": phone, "treeline": treeline, "ridge": ridge,
-                       "rainier": rainier, "favicon": favicon}.items():
+    for name, make in {"scene": wide, "scene-phone": phone, "treeline": treeline, "ridge": ridge}.items():
         (OUT / f"{name}.svg").write_text(make(), encoding="utf-8")
         print(name, (OUT / f"{name}.svg").stat().st_size)

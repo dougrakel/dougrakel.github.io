@@ -64,7 +64,7 @@ pip install -r scripts/requirements.txt
 | `scripts/build_iep_slides.py` | Builds the IEP Meeting Presentation page from the PowerPoint file |
 | `scripts/build_iep_pdfs.py` | Builds the Present Levels and Behavior Intervention Plan PDFs from the text files in `scripts/iep/` |
 | `scripts/make_rental_data.py` | Generates the made-up listings for the rental map |
-| `scripts/build_scene.py` | Draws the Pacific Northwest artwork in `assets/img/` (home page scenes, footer treeline, heading peaks, navigation bar mountain, browser tab icon) |
+| `scripts/build_scene.py` | Draws the Pacific Northwest artwork in `assets/img/` (home page scenes, footer treeline, heading peaks) |
 
 Edits made directly to a generated page are lost when its script runs again.
 

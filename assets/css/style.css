@@ -239,7 +239,7 @@ h4 { margin: 0 0 4px; font-size: 1.02rem; font-weight: 700; line-height: 1.3; }
   .preview { padding: 6px; font-size: 0.82rem; }
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; }
-.brand img { width: 75px; height: 42px; }
+.brand img { width: 66px; height: 37px; }
 .chip.active { box-shadow: inset 0 -3px 0 var(--sage-ring); }
 .timeline li::before { border-color: var(--clay); }
 .badge { background: var(--peach); color: #7a3f2c; }
