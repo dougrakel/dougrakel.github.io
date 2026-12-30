@@ -97,7 +97,7 @@
     let s = "";
     for (let i = 0; i <= ticks; i++) {
       const v = (max / ticks) * i, y = m.t + H - (v / max) * H;
-      s += `<line x1="${m.l}" x2="${m.l + W}" y1="${y}" y2="${y}" stroke="#ebe1d3" stroke-width="1"/>`;
+      s += `<line x1="${m.l}" x2="${m.l + W}" y1="${y}" y2="${y}" stroke="#d9e2ea" stroke-width="1"/>`;
       s += `<text x="${m.l - 8}" y="${y + 4}" text-anchor="end">${+v.toFixed(2)}</text>`;
     }
     return s;
@@ -115,12 +115,12 @@
       if (d.value != null) {
         const h = (d.value / max) * H;
         s += `<path d="${barPath(x, m.t + H - h, w, h)}" fill="${color}"/>`;
-        if (opts.labels) s += `<text x="${x + w / 2}" y="${m.t + H - h - 5}" text-anchor="middle" style="fill:#3b322c;font-weight:700">${fmt(d.value, opts.dec ?? 1)}</text>`;
+        if (opts.labels) s += `<text x="${x + w / 2}" y="${m.t + H - h - 5}" text-anchor="middle" style="fill:#22304a;font-weight:700">${fmt(d.value, opts.dec ?? 1)}</text>`;
       }
       s += `<text x="${x + w / 2}" y="${VH - 10}" text-anchor="middle">${esc(d.label)}</text>`;
       s += `<rect class="hit" x="${m.l + i * bw}" y="${m.t}" width="${bw}" height="${H + 20}" data-tip="${esc(d.tip)}"/>`;
     });
-    s += `<line x1="${m.l}" x2="${m.l + W}" y1="${m.t + H}" y2="${m.t + H}" stroke="#cfc3b3"/></svg>`;
+    s += `<line x1="${m.l}" x2="${m.l + W}" y1="${m.t + H}" y2="${m.t + H}" stroke="#b9c6d2"/></svg>`;
     el.innerHTML = s; bindTips(el);
   }
 
@@ -203,7 +203,7 @@
       const t = x.has ? `<b>Week of ${md(x.w)}</b><br>Challenging: ${fmt(x.chal, 2)}<br>Followed directions: ${fmt(x.v[0], 2)}<br>${x.periods} period${x.periods === 1 ? "" : "s"} reporting${x.abs ? `<br>${x.abs} absence${x.abs === 1 ? "" : "s"}` : ""}` : `<b>Week of ${md(x.w)}</b><br>No data${x.abs ? ` (${x.abs} absences)` : ""}`;
       s += `<rect class="hit" x="${m.l + i * bw}" y="${m.t}" width="${bw}" height="${H + 24}" data-tip="${esc(t)}"/>`;
     });
-    s += `<line x1="${m.l}" x2="${m.l + w}" y1="${m.t + H}" y2="${m.t + H}" stroke="#cfc3b3"/></svg>`;
+    s += `<line x1="${m.l}" x2="${m.l + w}" y1="${m.t + H}" y2="${m.t + H}" stroke="#b9c6d2"/></svg>`;
     el.innerHTML = s; bindTips(el);
     $("trend-legend").innerHTML = `<span><i style="background:${C_CHAL}"></i>Challenging Behaviors</span><span><i class="line" style="background:${C_FD}"></i>Followed Directions</span>${iv ? '<span><i class="dash"></i>Support Started</span>' : ""}<span class="muted" style="font-weight:600">Average per Class Period</span>`;
   }
@@ -227,7 +227,7 @@
       const e = k ? mean(D.slice(0, k).map((x) => x.v[bi])) : null, l = k ? mean(D.slice(-k).map((x) => x.v[bi])) : null;
       let trend = "";
       if (e != null && (e > 0.05 || l > 0.05)) { const up = l > e + 0.05, down = l < e - 0.05; const good = b.good ? up : down; trend = up || down ? `<span class="${good ? "good" : "bad"}" style="color:${good ? "#3e6e3f" : "#a2405a"};font-weight:800">${up ? "▲" : "▼"} ${fmt(Math.abs(l - e), 2)}</span>` : `<span class="muted">steady</span>`; }
-      let s = `<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${b.name} by week"><line x1="${m.l}" x2="${m.l + w}" y1="${m.t + H}" y2="${m.t + H}" stroke="#cfc3b3"/>`;
+      let s = `<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${b.name} by week"><line x1="${m.l}" x2="${m.l + w}" y1="${m.t + H}" y2="${m.t + H}" stroke="#b9c6d2"/>`;
       W.forEach((x, i) => { if (x.has) { const h = (x.v[bi] / mx) * H; s += `<path d="${barPath(m.l + i * bw + gap / 2, m.t + H - h, bw - gap, h, 3)}" fill="${color}"/>`; } });
       if (iv) { const i = W.findIndex((x) => x.w === iv.week); if (i > 0) s += `<line x1="${m.l + i * bw}" x2="${m.l + i * bw}" y1="${m.t}" y2="${m.t + H}" stroke="#27524a" stroke-width="1.5" stroke-dasharray="4 3"/>`; }
       W.forEach((x, i) => { s += `<rect class="hit" x="${m.l + i * bw}" y="0" width="${bw}" height="${VH}" data-tip="${esc(`<b>${b.name}</b><br>Week of ${md(x.w)}: ${x.has ? fmt(x.v[bi], 2) : "no data"}`)}"/>`; });
@@ -248,8 +248,8 @@
       rw.forEach((w, wi) => {
         const v = vals[pi][wi], x = l + wi * cw, y = t + pi * ch;
         const ri = v == null ? -1 : Math.min(RAMP.length - 1, Math.floor((v / max) * (RAMP.length - 1) + 0.5)), fill = v == null ? "#fbf8f2" : RAMP[ri];
-        s += `<rect x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${ch - 2}" rx="6" fill="${fill}" ${v == null ? 'stroke="#ebe1d3"' : ""} data-tip="${esc(`<b>Period ${p}, week of ${md(w)}</b><br>${v == null ? "No data" : fmt(v, 2) + " challenging per day"}`)}"/>`;
-        if (v != null) s += `<text x="${x + cw / 2}" y="${y + ch / 2 + 4}" text-anchor="middle" style="pointer-events:none;font-weight:700;fill:${ri >= 5 ? "#fff" : "#3b322c"}">${fmt(v)}</text>`;
+        s += `<rect x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${ch - 2}" rx="6" fill="${fill}" ${v == null ? 'stroke="#d9e2ea"' : ""} data-tip="${esc(`<b>Period ${p}, week of ${md(w)}</b><br>${v == null ? "No data" : fmt(v, 2) + " challenging per day"}`)}"/>`;
+        if (v != null) s += `<text x="${x + cw / 2}" y="${y + ch / 2 + 4}" text-anchor="middle" style="pointer-events:none;font-weight:700;fill:${ri >= 5 ? "#fff" : "#22304a"}">${fmt(v)}</text>`;
       });
     });
     rw.forEach((w, wi) => { s += `<text x="${l + wi * cw + cw / 2}" y="${VH - 6}" text-anchor="middle">${md(w)}</text>`; });
